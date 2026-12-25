@@ -34,7 +34,7 @@ export function Plate({ project, index, total }: PlateProps) {
             {project.arabicTitle}
           </p>
         </div>
-        <p className="mt-2 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-ink-3">
+        <p className="mt-2 text-ink-3">
           {project.kind}
         </p>
       </header>
