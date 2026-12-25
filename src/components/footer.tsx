@@ -51,18 +51,22 @@ export function Footer() {
               <p className="font-display text-3xl text-accent">
                 Built as sadaqah jariyah
               </p>
-              <a
-                href="https://github.com/Abdalla-Eldoumani"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link mt-2 inline-flex min-h-11 items-center"
-              >
-                github.com/Abdalla-Eldoumani
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              <p className="mt-3 text-ink-2">
+                Made by{" "}
+                <a href="https://abdallaeldoumani.com" className="link">
+                  Abdalla Eldoumani
+                </a>
+                .{" "}
+                <a
+                  href="https://github.com/Abdalla-Eldoumani/my-islamic-portfolio"
+                  className="link"
+                >
+                  Source
+                </a>
+              </p>
               <p className="mt-2 text-sm text-ink-3">
-                &copy; {currentYear} Abdalla Eldoumani. All projects are open
-                source.
+                &copy; {currentYear}. The code of this page and of all nine
+                projects is under the MIT licence.
               </p>
             </div>
           </div>
