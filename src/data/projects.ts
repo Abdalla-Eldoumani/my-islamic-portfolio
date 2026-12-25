@@ -1,10 +1,6 @@
-// Every project figure, sentence and link on the site lives in this file.
-// Figures are as the projects stood on 10 October 2026; check a project's
-// repository before changing one. The order here is the order of the plates.
-//
-// Images are in public/projects/ and are made by scripts/capture-screenshots.mjs:
-// the live sites are captured from their URLs, and the other four are
-// assembled from the projects' own screenshots.
+// Every project figure, sentence and link on the site lives in this file, in the
+// order of the plates. scripts/check-figures.mjs compares the figures with the
+// projects' own files. Images are made by scripts/capture-screenshots.mjs.
 
 export interface Fact {
   value: string;
@@ -34,7 +30,7 @@ export const projects: Project[] = [
     id: "noor-guide",
     title: "Noor Guide",
     arabicTitle: "نور",
-    kind: "Web app · Learning",
+    kind: "Web app, first lessons in Islam",
     summary:
       "First lessons in Islam for new Muslims and anyone starting out, to be read in order, in English, Arabic or French.",
     facts: [
@@ -43,7 +39,7 @@ export const projects: Project[] = [
       { value: "0", label: "accounts, payments or advertisements" },
     ],
     sources:
-      "Qur'an text is from AlQuran Cloud and quran.com, with Saheeh International in English and Hamidullah in French. Hadith give their collection and number. Rulings are marked as awaiting review by a qualified scholar.",
+      "Qur'an text is from AlQuran Cloud and quran.com, with Saheeh International in English and Hamidullah in French. Every verse and hadith links to its source. No scholar has reviewed the rulings yet, and the lessons that hold them say to ask a local imam or teacher.",
     image: {
       src: "/projects/noor-guide.webp",
       width: 1440,
@@ -63,7 +59,7 @@ export const projects: Project[] = [
     id: "tajweed-trainer",
     title: "Tajweed Trainer",
     arabicTitle: "معلّم التجويد",
-    kind: "Web app · Recitation",
+    kind: "Web app, the rules of recitation",
     summary:
       "Lessons, practice questions and a 604-page mushaf reader for anyone learning the rules of Qur'an recitation, in English and Arabic.",
     facts: [
@@ -72,7 +68,7 @@ export const projects: Project[] = [
       { value: "42", label: "reciters, played verse by verse" },
     ],
     sources:
-      "Text and tajweed colouring come from the Quran.com API and are shown as returned. Audio is from Quran.com and EveryAyah. The lessons follow Hafs 'an 'Asim, and every example carries its surah and ayah.",
+      "Text and tajweed colouring come from the Quran.com API and are shown as returned. Audio is from Quran.com and EveryAyah. The lessons follow Hafs 'an 'Asim. A script checks that every verse a question quotes is really at the surah and ayah it names. Nobody has read the lesson rules against a book yet.",
     image: {
       src: "/projects/tajweed-trainer.webp",
       width: 1440,
@@ -92,21 +88,21 @@ export const projects: Project[] = [
     id: "seerah",
     title: "Noor al-Seerah",
     arabicTitle: "نور السيرة",
-    kind: "Web app · Seerah",
+    kind: "Web app, the life of the Prophet ﷺ",
     summary:
       "An interactive reader for the life of the Prophet ﷺ in 49 events across three eras, in English, Arabic and French.",
     facts: [
       { value: "49", label: "events: 14 before prophethood, 18 Meccan, 17 Medinan" },
       { value: "36", label: "Qur'an passages from published editions" },
-      { value: "31", label: "hadith citations, each with a review record the build checks" },
+      { value: "54", label: "hadith references to 50 narrations, each with a review record the build checks" },
     ],
     sources:
-      "Qur'an passages are the Uthmani text, Saheeh International and Hamidullah. The Arabic of each hadith is read from its collection; the English and French are the project's own abridgements, and each page says so.",
+      "Qur'an passages are the Uthmani text, Saheeh International and Hamidullah. Hadith are shown as sunnah.com publishes them. Two that it doesn't carry have the project's own rendering, and the page says so.",
     image: {
       src: "/projects/seerah.webp",
       width: 1440,
       height: 900,
-      alt: "The Noor al-Seerah home page: the title in Arabic and English and a button that opens the timeline.",
+      alt: "The Noor al-Seerah home page: the title in Arabic and English, the route from Makkah to Madinah and the three eras.",
       caption: "Home page, noor-al-seerah.vercel.app",
     },
     links: [
@@ -121,7 +117,7 @@ export const projects: Project[] = [
     id: "asmaa",
     title: "Asmaa",
     arabicTitle: "أسماء",
-    kind: "Web app · Names of Allah",
+    kind: "Web app, the 99 Names of Allah",
     summary:
       "A study app for learning the 99 Names of Allah, with a quiz and a progress view, in English, Arabic and French.",
     facts: [
@@ -182,16 +178,16 @@ export const projects: Project[] = [
     id: "salaat-widget",
     title: "Salaat Widget",
     arabicTitle: "أداة مواقيت الصلاة",
-    kind: "Desktop app",
+    kind: "Desktop app, prayer times",
     summary:
       "A desktop widget that shows the five daily prayers and sunrise, counts down to the next and plays the adhan, on Windows, macOS and Linux.",
     facts: [
       { value: "12", label: "calculation methods" },
       { value: "131", label: "bundled cities, as an alternative to an IP lookup" },
-      { value: "5.4 MB", label: "Windows installer" },
+      { value: "100 s", label: "how far off Asr can be in Calgary with the published adhan library, which the widget corrects" },
     ],
     sources:
-      "Times are calculated on the device with the adhan library. The six adhan recordings come from PrayTimes.org, which publishes them without a licence, so they sit outside the project's MIT licence.",
+      "Times are calculated on the device with the adhan library, and Asr is corrected and checked against two astronomy libraries. The widget doesn't come with a recording of the adhan. You choose a file of your own.",
     image: {
       src: "/projects/salaat-widget.webp",
       width: 1440,
@@ -214,12 +210,12 @@ export const projects: Project[] = [
     id: "sukoon",
     title: "Sukoon",
     arabicTitle: "سكون",
-    kind: "Local app · Audio and video",
+    kind: "Local app, audio and video",
     summary:
       "A local app that takes the music out of audio and video files and keeps the voices, so a lecture, a recitation or a family video can be heard without its background music. It runs on your own computer and uploads nothing.",
     facts: [
       { value: "6.7×", label: "faster than real time with Best on an RTX 3060 Laptop GPU" },
-      { value: "18.1 dB", label: "speech clarity (SI-SDR) after Best, up from 0.3\u00a0dB" },
+      { value: "23.2 dB", label: "speech clarity after Fast on the project's test clip, up from 2.4\u00a0dB" },
       { value: "10", label: "output formats: 6 for audio and 4 for video" },
     ],
     sources:
@@ -242,7 +238,7 @@ export const projects: Project[] = [
     id: "quran-content",
     title: "Quran Verse Videos",
     arabicTitle: "فيديوهات آيات القرآن",
-    kind: "Video tool · Python",
+    kind: "Python tool, vertical videos",
     summary:
       "A Python tool that renders vertical videos of Qur'an passages, with the Arabic timed to the recitation over nature footage, for Instagram, Facebook and YouTube.",
     facts: [
@@ -270,7 +266,7 @@ export const projects: Project[] = [
     id: "maqra",
     title: "Maqra",
     arabicTitle: "مَقْرَأ",
-    kind: "Dataset · Audio archive",
+    kind: "Dataset, verse-by-verse audio",
     summary:
       "An open mirror of everyayah.com's verse-by-verse Qur'an recitations, with a checksum for every file, so apps and researchers can fetch any ayah by its URL.",
     facts: [
@@ -279,7 +275,7 @@ export const projects: Project[] = [
       { value: "MIT", label: "licence of the code and manifests; the recordings stay the reciters'" },
     ],
     sources:
-      "The recordings are the reciters' work, collected and split by everyayah.com, which publishes no licence. Maqra asks for credit, non-commercial use and no alteration. Files are checked against everyayah.com's MD5 lists where they exist.",
+      "The recordings are the reciters' work, collected and split by everyayah.com, which publishes no licence. Maqra asks for credit, non-commercial use and no alteration. Files are checked against everyayah.com's MD5 lists where they exist. In five sets some files hold the verse next to the one in their name, as they do on everyayah.com, and those sets are marked.",
     image: {
       src: "/projects/maqra.webp",
       width: 1440,
