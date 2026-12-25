@@ -4,6 +4,7 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: {
     root: import.meta.dirname,
   },
