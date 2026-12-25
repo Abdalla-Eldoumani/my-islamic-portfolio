@@ -14,8 +14,8 @@ export function AboutSection() {
         </h2>
         <div className="max-w-[40rem] space-y-4 text-ink-2">
           <p>
-            These projects are written by Abdalla Eldoumani.
-            Each is open source, so anyone may read it, use it and improve it.
+            These projects are written by Abdalla Eldoumani. Each is open
+            source, so anyone may read it, use it and improve it.
           </p>
           <p>
             The aim is sadaqah jariyah: work that may keep benefiting people
