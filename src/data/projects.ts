@@ -126,7 +126,7 @@ export const projects: Project[] = [
       { value: "0", label: "dependencies and no build step" },
     ],
     sources:
-      "The names and their order follow the list in Jami' at-Tirmidhi 3507, with al-Ahad added at number 67. sunnah.com gives that hadith the grading da'if. The reflections are explanation, not quotation.",
+      "The names and their order follow the list in Jami' at-Tirmidhi 3507, with al-Ahad added at number 67. sunnah.com gives that hadith the grading da'if. The meanings and reflections are explanation, and no single source is recorded for them.",
     image: {
       src: "/projects/asmaa.webp",
       width: 1440,
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     arabicTitle: "أداة مواقيت الصلاة",
     kind: "Desktop app, prayer times",
     summary:
-      "A desktop widget that shows the five daily prayers and sunrise, counts down to the next and plays the adhan, on Windows, macOS and Linux.",
+      "A desktop widget that shows the five daily prayers and sunrise, counts down to the next and plays the adhan you choose, on Windows, macOS and Linux.",
     facts: [
       { value: "12", label: "calculation methods" },
       { value: "131", label: "bundled cities, as an alternative to an IP lookup" },
