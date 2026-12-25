@@ -1,52 +1,52 @@
-# Islamic software portfolio
+# My Islamic portfolio
 
-A one-page catalogue of nine open-source Islamic projects by Abdalla Eldoumani: Noor Guide, Tajweed Trainer, Noor al-Seerah, Asmaa, the Qur'an & Sunnah Companion browser extension, Salaat Widget, Sukoon, the Quran Verse Videos pipeline and Maqra. Each project is one plate with a screenshot, its number, its English and Arabic name, a sentence on what it is and who it is for, three figures, a sources line and its links.
+One page with my nine Islamic software projects. Each one gets a plate that says what it's for, gives three figures about it, and says where its religious text comes from.
 
-The site is static. It has no backend, no database and no analytics, and it does not generate any religious text. The Arabic on the page is fixed in the source and every plate is readable without JavaScript.
+![The title page of the catalogue, with the basmala over the heading and the contents list](src/app/opengraph-image.png)
 
-## Run it
+It's at https://my-islamic-portfolio.vercel.app
 
-Requires Node 22.
+## Checking the figures
+
+I wrote the seerah plate on October 10, changed that project three hours later, and the plate was wrong. So a script counts them now:
 
 ```bash
-npm install
+npm run figures
+```
+
+```
+22 figures checked on 9 plates, 0 out of date
+```
+
+It reads the projects' own files on GitHub and counts the lessons, questions, events, passages, cities and ayahs. A speed or a sound level can't be counted, so for those it checks that the project's docs still say the number. It exits 1 and names the plate when something is off. GitHub runs it on every push and every Monday.
+
+The number of reciters in the browser extension comes from live catalogues, so the script leaves that one alone.
+
+## Running it
+
+You need Node 22.6 or newer.
+
+```bash
+git clone https://github.com/Abdalla-Eldoumani/my-islamic-portfolio.git
+cd my-islamic-portfolio
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Other scripts:
+Then open http://localhost:3000. `npm run lint`, `npm run typecheck` and `npm run build` are the other checks.
+
+## Changing a plate
+
+Everything a plate says is in [src/data/projects.ts](src/data/projects.ts), in the order of the plates. The page is static, and it reads fine without JavaScript. The Arabic in it is typed into the source once and nothing generates any.
+
+The pictures come from the live sites, so after a project changes its look, take its picture again:
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
-npm start
+node scripts/capture-screenshots.mjs --only seerah
 ```
 
-## Where things live
+That needs Playwright, which the site itself doesn't use. The top of the [script](scripts/capture-screenshots.mjs) says how to point it at a copy you already have. The extension, the prayer widget, Sukoon and the video tool have no site to photograph, so their pictures are put together from their own screenshots.
 
-- `src/data/projects.ts` holds everything a plate says: names, sentence, figures, sources line, image description and links. The order of the list is the order of the plates, and the plate numbers follow it. Check a project's repository before changing a figure.
-- `src/components/` holds the page: the header, the title page with the basmala and the contents, one `plate.tsx` per project, the about section and the footer. All of it renders on the server.
-- `src/app/globals.css` defines the colours, the type and the plate layout. The theme follows the visitor's system setting, and motion is limited to link colour changes and is switched off for visitors who ask for reduced motion.
-- `public/projects/` holds the plate images as WebP.
-- `vercel.json` sets the security headers and the content security policy.
+## License
 
-## Plate images
-
-`scripts/capture-screenshots.mjs` photographs the live sites at 1440 by 900 in the light theme and writes optimised WebP files to `public/projects/`. It is safe to run again: each run replaces the image of every site it reaches, and a site that fails to load keeps its existing image.
-
-Playwright is not a dependency of the site. Install it separately, or point the script at an existing install:
-
-```bash
-PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node scripts/capture-screenshots.mjs
-```
-
-```bash
-node scripts/capture-screenshots.mjs --only seerah        # one site
-node scripts/capture-screenshots.mjs --import extension shot.png   # optimise a ready image
-```
-
-The live sites are Noor Guide, Tajweed Trainer, Noor al-Seerah, Asmaa and the Maqra dataset page on Hugging Face. The images for the browser extension, Salaat Widget, Sukoon and the video pipeline are assembled from those projects' own screenshots, because none has a live page, and are added with `--import`. Run the script again after a project's site changes, then commit the changed image.
-
-## Deploying
-
-The repository deploys to Vercel from `main`. No environment variables are needed.
+[MIT](LICENSE)
