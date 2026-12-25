@@ -4,6 +4,8 @@
 //   node scripts/capture-screenshots.mjs --only id    capture one site
 //   node scripts/capture-screenshots.mjs --import id file.png
 //                                                      optimise an existing image
+//   node scripts/capture-screenshots.mjs --og http://localhost:3000
+//                                                      the title page, for link previews
 //
 // Playwright is imported from the PLAYWRIGHT_MODULE path when that is set,
 // otherwise from the installed `playwright` package. Chromium also does the
@@ -13,16 +15,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const OUT = fileURLToPath(new URL("../public/projects/", import.meta.url));
+const OG = fileURLToPath(new URL("../src/app/opengraph-image.png", import.meta.url));
 const SIZE = { width: 1440, height: 900 };
 const QUALITY = 0.8;
 
 const SITES = [
-  {
-    id: "tajweed-trainer",
-    url: "https://tajweedtrainer.vercel.app/",
-    // A first-visit tour covers the home page.
-    prepare: (page) => page.getByRole("button", { name: "Skip" }).click({ timeout: 5000 }),
-  },
+  { id: "tajweed-trainer", url: "https://tajweedtrainer.vercel.app/" },
   { id: "seerah", url: "https://noor-al-seerah.vercel.app/" },
   { id: "asmaa", url: "https://asmaa-alpha.vercel.app/" },
   { id: "noor-guide", url: "https://noor-guide-dusky.vercel.app/" },
@@ -53,9 +51,9 @@ async function toWebp(browser, png) {
   return Buffer.from(b64, "base64");
 }
 
-async function capture(browser, { url, prepare }) {
+async function capture(browser, { url, size = SIZE }) {
   const context = await browser.newContext({
-    viewport: SIZE,
+    viewport: size,
     colorScheme: "light",
     reducedMotion: "reduce",
     locale: "en-US",
@@ -63,7 +61,6 @@ async function capture(browser, { url, prepare }) {
   const page = await context.newPage();
   await page.goto(url, { waitUntil: "networkidle", timeout: 45_000 });
   await page.evaluate(() => document.fonts.ready);
-  await prepare?.(page);
   await page.waitForTimeout(1000);
   const covered = await page.evaluate(() =>
     [...document.querySelectorAll('[aria-modal="true"]')].some(
@@ -88,7 +85,10 @@ await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
 let failed = false;
 
-if (flag("--import") !== -1) {
+if (flag("--og") !== -1) {
+  const url = args[flag("--og") + 1];
+  await writeFile(OG, await capture(browser, { url, size: { width: 1200, height: 630 } }));
+} else if (flag("--import") !== -1) {
   const [id, file] = args.slice(flag("--import") + 1);
   await save(browser, id, await readFile(file));
 } else {
