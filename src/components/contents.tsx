@@ -6,7 +6,7 @@ export function Contents() {
     <nav id="contents" aria-labelledby="contents-title" className="scroll-mt-4">
       <h2
         id="contents-title"
-        className="text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-ink-3"
+        className="font-display text-2xl text-ink"
       >
         Contents
       </h2>
