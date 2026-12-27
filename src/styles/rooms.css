@@ -104,9 +104,11 @@ html:not([data-hour]) #noor-guide [data-when="morning"],
   object-position: 0 50%;
 }
 
-.wall img:is([data-when="sunrise"], [data-when="morning"], [data-when="night"]) {
-  object-position: 100% 50%;
-}
+/* In a narrow window the light stays in sight. */
+.wall [data-when="sunrise"] { object-position: 84% 50%; }
+.wall :is([data-when="morning"], [data-when="night"]) { object-position: 100% 50%; }
+.wall [data-when="late"] { object-position: 7% 50%; }
+.wall [data-when="last-light"] { object-position: 18% 50%; }
 
 /* Once somebody moves the light, the next wall comes up over the last one. */
 #noor-guide .wall[data-awake] img {
@@ -320,7 +322,7 @@ html:not([data-hour]) #noor-guide [data-when="morning"],
 /* On a phone the strip stands up: time runs down, and the horizon is its right edge. */
 .sky {
   position: relative;
-  height: 440px;
+  height: 416px;
   overflow: hidden;
   color: #ffffff;
   font-family: var(--vazirmatn), sans-serif;
@@ -550,7 +552,7 @@ html[data-scripted] .sky:not([data-ready]) {
   inset-block: 0;
   left: 50%;
   aspect-ratio: 2720 / 720;
-  translate: -56.5%;
+  translate: -55.5%;
 }
 
 .stage picture,
@@ -614,6 +616,12 @@ html[data-scripted] .sky:not([data-ready]) {
   }
 }
 
+@media (min-width: 701px) and (max-width: 999px), (min-width: 1521px) {
+  .stage img {
+    left: 0;
+  }
+}
+
 @media (max-width: 599px) {
   /* Too close to its neighbours at this size. */
   .stage [data-stop="8"] span {
@@ -627,17 +635,11 @@ html[data-scripted] .sky:not([data-ready]) {
   }
 
   .land {
-    height: 720px;
+    height: 100%;
   }
 
   .stage {
     translate: -50%;
-  }
-}
-
-@media (min-width: 1521px) {
-  .stage img {
-    left: 0;
   }
 }
 
@@ -1099,7 +1101,7 @@ html[data-scripted] .sheet {
 
 .names {
   margin-block-start: 24px;
-  font: 500 17px/34px var(--overpass), sans-serif;
+  font: 500 17px/32px var(--overpass), sans-serif;
 }
 
 .names b {
@@ -1112,7 +1114,7 @@ html[data-scripted] .sheet {
 }
 
 .names a {
-  padding-block: 6px;
+  padding-block: 5px;
   text-decoration: none;
   box-decoration-break: clone;
 }
@@ -1187,23 +1189,33 @@ html[data-scripted] .sheet {
 #quran-content video {
   display: block;
   width: 100%;
-  max-width: 411px;
+  max-width: 300px;
   height: auto;
-  object-fit: cover;
 }
 
 html[data-scripted] #quran-content video {
   cursor: pointer;
 }
 
+@media (min-width: 600px) {
+  #quran-content video {
+    max-width: 411px;
+  }
+}
+
+/* It keeps its shape at any height, so that no word is ever cut. */
 @media (min-width: 1000px) {
   #quran-content > .thing {
-    grid-column: c / end;
+    position: relative;
     margin-block: -56px -48px;
   }
 
   #quran-content video {
-    max-width: none;
+    position: absolute;
+    inset-block-start: 0;
+    right: 0;
+    width: auto;
+    max-width: 100%;
     height: 100%;
   }
 }
