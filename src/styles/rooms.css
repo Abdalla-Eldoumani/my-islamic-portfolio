@@ -428,7 +428,8 @@ html:not([data-hour]) #noor-guide [data-when="morning"],
 .sky[data-gliding] li,
 .sky[data-gliding] li div,
 .sky[data-gliding] .now {
-  transition: all 500ms cubic-bezier(0.333, 0, 0.667, 1);
+  transition: 500ms cubic-bezier(0.333, 0, 0.667, 1);
+  transition-property: inset, translate, opacity;
 }
 
 html[data-scripted] .sky:not([data-ready]) {
@@ -938,7 +939,7 @@ html[data-scripted] .sheet {
 /* The numbers hang in the margin. */
 .note { position: relative; text-wrap: balance; }
 .note > .mark { position: absolute; inset-inline-start: -14px; font-size: 13px; line-height: inherit; }
-.note a { white-space: nowrap; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+.note a { padding-block: 6px; white-space: nowrap; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
 .note a:hover { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 
 .book:lang(ar) { font: 18px/1.5 var(--amiri), var(--serif), serif; }
