@@ -4,9 +4,11 @@ import { Said } from "./said";
 
 interface RoomProps {
   project: Project;
-  /** Where the thing stands: under the sign from edge to edge, beside it from the fifth column, or behind it. */
-  place: "across" | "beside" | "behind";
+  /** Where the thing stands: under the sign from edge to edge, beside it from the fifth column, at the right margin with the words before it, or behind it. */
+  place: "across" | "beside" | "opposite" | "behind";
   children: ReactNode;
+  /** What the thing means, for a thing that's too narrow to have it underneath. */
+  said?: ReactNode;
   /** What stands over the links at the foot of the room. */
   foot?: ReactNode;
   /** Whom the licence of a map or a font asks to name. */
@@ -14,7 +16,7 @@ interface RoomProps {
 }
 
 /** The sign on the door, the same for all nine: the name in two scripts, a sentence, the links, the sources. */
-export function Room({ project, place, children, foot, credit }: RoomProps) {
+export function Room({ project, place, children, said, foot, credit }: RoomProps) {
   const { id, name, arabic, says, links, sources } = project;
   return (
     <section id={id} className={`room ${place}`} aria-labelledby={`${id}-name`}>
@@ -30,6 +32,7 @@ export function Room({ project, place, children, foot, credit }: RoomProps) {
         </p>
       </header>
       <div className="thing">{children}</div>
+      {said && <div className="said">{said}</div>}
       <footer className="foot">
         <div>
           {foot}
