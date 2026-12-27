@@ -3,6 +3,7 @@
 //   node --experimental-strip-types scripts/gather.mjs ..                 clones of the projects beside this one
 //   node --experimental-strip-types scripts/gather.mjs .. asmaa maqra     only these pieces
 //   node --experimental-strip-types scripts/gather.mjs .. --peaks peaks.json
+//   node --experimental-strip-types scripts/gather.mjs .. --video 94-5-6.mp4
 //   node --experimental-strip-types scripts/gather.mjs .. --cache folder   keep what's fetched, and use it again
 //
 // The verses and their translation come from the Quran.com API, the mushaf's fonts from the Quran Foundation,
@@ -20,6 +21,7 @@ const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args.splice(args.indexOf(name), 2)[1] : null);
 const peaks = option("--peaks");
 const cache = option("--cache");
+const video = option("--video");
 const [clones, ...only] = args;
 if (!clones) throw new Error("say where the clones of the projects are");
 
@@ -87,6 +89,28 @@ const PIECES = {
     return { parts: modules.map(({ title_en, lessons }, i) => ({ hour: HOURS[i], title: title_en, lessons: lessons.length })) };
   },
 
+  async asmaa() {
+    const { namesData } = await load("asmaa", "names.js");
+    const { sheets, papers } = await load("asmaa", "papers.js");
+    const { sharp, to } = await pictures("sheets");
+    // The names of al-Hashr 22 to 24 that open the list, one to a sheet.
+    const names = namesData.slice(0, 13);
+    if (names.some(({ where, pairedWith }) => !where.ref.startsWith("59:") || pairedWith)) throw new Error("the list starts with other names");
+    const drawn = draw(names.map(({ arabic }) => ({ font: from("asmaa", "fonts/hafs.woff2"), text: arabic })));
+    for (const { number } of names) {
+      const { sheet, tall } = { sheet: from("asmaa", `papers/${number}-page.avif`), tall: from("asmaa", `papers/${number}-tall.avif`) };
+      await sharp(sheet).resize(1200, 780).avif({ quality: 40, effort: 4 }).toFile(to(`${number}-1200.avif`));
+      await sharp(tall).resize(900, 720).avif({ quality: 40, effort: 4 }).toFile(to(`${number}-900.avif`));
+      console.log(`sheet ${number}`);
+    }
+    return {
+      names: names.map(({ number, arabic, transliteration, meaning, where }, i) => {
+        const [{ width, d }] = plain(drawn[i]).words;
+        return { number, arabic, latin: transliteration, meaning: meaning.en, ref: where.ref, url: where.url, paper: papers[sheets.find(({ id }) => id === number).paper], width, d };
+      }),
+    };
+  },
+
   async basmala() {
     const text = (await verse("1:1")).text.replace(/\s+[\u0660-\u0669]+$/, "");
     return { source: "Al-Fatihah 1:1, text_qpc_hafs", text, ...plain(draw([{ font: hafs(), text }])[0]) };
@@ -128,6 +152,30 @@ const PIECES = {
     reciters.sort((a, b) => a.name.localeCompare(b.name, "en"));
     const { text, english } = await verse(key);
     return { verse: key, file, text, english, reciters, ...plain(draw([{ font: hafs(), text }])[0]) };
+  },
+
+  // The sky that stands in the strip where no script can paint one: Makkah's on the day that the room names.
+  async sky() {
+    const { skyColour } = await import("../src/lib/sky.ts");
+    const { sunHeight } = await import("../src/lib/sun.ts");
+    const { dayStart } = await import("../src/lib/strip.ts");
+    const { CITIES } = await import("../src/data/cities.ts");
+    const { sharp, to } = await pictures("sky");
+    const { lat, lon, zone } = CITIES.find(({ name }) => name === "Makkah");
+    const [start, end] = [dayStart(2026, 12, 27, zone), dayStart(2026, 12, 28, zone)];
+    for (const [name, length, depth, upright] of [["wide", 1064, 236, false], ["tall", 332, 375, true]]) {
+      const [width, height] = upright ? [depth, length] : [length, depth];
+      const pixels = Buffer.alloc(width * height * 3);
+      for (let along = 0; along < length; along += 1) {
+        const sun = sunHeight(start + ((along + 0.5) / length) * (end - start), lat, lon);
+        for (let across = 0; across < depth; across += 1) {
+          const colour = skyColour(sun, 90 * (1 - (across + 0.5) / depth));
+          pixels.set(colour.map(Math.round), 3 * (upright ? along * width + across : across * width + along));
+        }
+      }
+      await sharp(pixels, { raw: { width, height, channels: 3 } }).avif({ quality: 80, chromaSubsampling: "4:4:4" }).toFile(to(`makkah-${name}.avif`));
+    }
+    return null;
   },
 
   async tajweed() {
@@ -278,11 +326,25 @@ const PIECES = {
     const { audio_file: surah } = await (await get("https://api.quran.com/api/v4/chapter_recitations/7/67")).json();
     const WORDS = ["hadith", "dhikr", "nextHadith", "nextDhikr", "languageLabel", "play", "pause", "resume"];
     return {
+      entries: HADITH,
       hadith,
       dhikr,
       words: Object.fromEntries(LANGS.map((lang) => [lang, Object.fromEntries(WORDS.map((key) => [key, translate(lang, key)]))])),
       surah: { url: surah.audio_url, label: { en: "Al-Mulk, Mishari Rashid al-`Afasy", fr: "Al-Mulk, Mishari Rashid al-`Afasy", ar: "الملك، مشاري راشد العفاسي" }, name: "الملك" },
     };
+  },
+
+  async video() {
+    if (!video) return null;
+    // A video as the project renders it, made small enough for a page, and its first picture.
+    const { sharp, to } = await pictures("video");
+    const ffmpeg = (...args) => execFileSync("ffmpeg", ["-v", "error", "-y", "-i", video, ...args]);
+    const still = path.join(scratch, "first.png");
+    ffmpeg("-frames:v", "1", still);
+    await sharp(still).resize(720).avif({ quality: 48 }).toFile(to("94-5-6.avif"));
+    ffmpeg("-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-map_metadata", "-1", to("94-5-6.mp4"));
+    const verses = await Promise.all(["94:5", "94:6"].map(verse));
+    return { verses: "94:5-6", text: verses.map(({ text }) => text).join(" "), english: verses.map(({ english }) => english).join(" ") };
   },
 
   async sukoon() {
@@ -307,7 +369,7 @@ for (const [name, gather] of Object.entries(PIECES)) {
   if (only.length && !only.includes(name)) continue;
   const piece = await gather();
   if (!piece) {
-    console.log(`${name}: left as it is`);
+    console.log(`${name}: no words of its own`);
     continue;
   }
   // One line for each entry, so a change can be read in a diff.
@@ -317,6 +379,6 @@ for (const [name, gather] of Object.entries(PIECES)) {
       : `${JSON.stringify(key)}: ${JSON.stringify(value)}`,
   );
   const text = `{\n  ${lines.join(",\n  ")}\n}\n`;
-  await writeFile(new URL(`${name}.json`, name === "companion" ? PUBLIC : OUT), text);
+  await writeFile(new URL(`${name}.json`, ["companion", "asmaa"].includes(name) ? PUBLIC : OUT), text);
   console.log(`${name}.json  ${(text.length / 1000).toFixed(1)} kB`);
 }
