@@ -1,4 +1,4 @@
-// Writes src/data/pieces from the projects' own files, so nothing on the page is typed in by hand.
+// Writes src/data/pieces and public/pieces from the projects' own files, so nothing on the page is typed in by hand.
 //
 //   node --experimental-strip-types scripts/gather.mjs ..                 clones of the projects beside this one
 //   node --experimental-strip-types scripts/gather.mjs .. asmaa maqra     only these pieces
@@ -10,7 +10,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -24,6 +24,8 @@ const [clones, ...only] = args;
 if (!clones) throw new Error("say where the clones of the projects are");
 
 const OUT = new URL("../src/data/pieces/", import.meta.url);
+// What a room fetches when it's near: pictures, and the pages of the popup.
+const PUBLIC = new URL("../public/pieces/", import.meta.url);
 const scratch = await mkdtemp(path.join(tmpdir(), "gather-"));
 
 // Two of the projects leave .ts off their imports, as their bundler lets them.
@@ -63,7 +65,28 @@ const hafs = () => from("noor-guide", "src/fonts/UthmanicHafs1Ver18.woff2");
 // The outline and how far it reaches, without the lists a single ink doesn't need.
 const plain = ({ space, words }) => ({ space, words: words.map(({ width, box, paths }) => ({ width, box, d: paths[0][1] })) });
 
+/** A folder for the pictures of one room. */
+async function pictures(name) {
+  const { default: sharp } = await import("sharp");
+  const folder = fileURLToPath(new URL(`${name}/`, PUBLIC));
+  await mkdir(folder, { recursive: true });
+  return { sharp, to: (file) => path.join(folder, file) };
+}
+
 const PIECES = {
+  async noor() {
+    const { HOURS } = await load("noor-guide", "src/lib/hours.ts");
+    const { modules } = await json("noor-guide", "src/data/content/learning-path.json");
+    const { sharp, to } = await pictures("wall");
+    for (const hour of HOURS) {
+      const wall = (size) => from("noor-guide", `public/wall/${hour}-wide-${size}.avif`);
+      // The two sizes there are too small and too large for two thirds of a laptop's window.
+      await sharp(wall(2400)).resize(1440).avif({ quality: 75, chromaSubsampling: "4:4:4", effort: 6 }).toFile(to(`${hour}-1440.avif`));
+      await copyFile(wall(800), to(`${hour}-800.avif`));
+    }
+    return { parts: modules.map(({ title_en, lessons }, i) => ({ hour: HOURS[i], title: title_en, lessons: lessons.length })) };
+  },
+
   async basmala() {
     const text = (await verse("1:1")).text.replace(/\s+[\u0660-\u0669]+$/, "");
     return { source: "Al-Fatihah 1:1, text_qpc_hafs", text, ...plain(draw([{ font: hafs(), text }])[0]) };
@@ -294,6 +317,6 @@ for (const [name, gather] of Object.entries(PIECES)) {
       : `${JSON.stringify(key)}: ${JSON.stringify(value)}`,
   );
   const text = `{\n  ${lines.join(",\n  ")}\n}\n`;
-  await writeFile(new URL(`${name}.json`, OUT), text);
+  await writeFile(new URL(`${name}.json`, name === "companion" ? PUBLIC : OUT), text);
   console.log(`${name}.json  ${(text.length / 1000).toFixed(1)} kB`);
 }
