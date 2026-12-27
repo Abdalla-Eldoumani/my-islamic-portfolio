@@ -19,11 +19,12 @@ export function Top() {
       </div>
       <nav aria-label="The nine projects">
         <ul>
-          {projects.map(({ id, name, need }) => (
+          {projects.map(({ id, name, need: [first, rest] }) => (
             <li key={id}>
               <a href={`#${id}`}>{name}</a>
               <span className="need">
-                <Said>{need}</Said>
+                <Said>{first}</Said>
+                {rest && <span className="rest">{rest}</span>}
               </span>
             </li>
           ))}
