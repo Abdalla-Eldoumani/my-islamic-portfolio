@@ -54,18 +54,18 @@ export function SalaatWidget({ project }: { project: Project }) {
       }
     >
       <div className="sky">
-        <noscript>
-          <picture>
-            <source media="(max-width: 699px)" srcSet="/pieces/sky-tall.avif" />
-            <img src="/pieces/sky-wide.avif" alt="" />
-          </picture>
-        </noscript>
         <canvas aria-hidden="true" />
         <p className="next">
           <span>{SHOWN.says}</span>
           <span />
         </p>
         <div className="day">
+          <noscript>
+            <picture>
+              <source media="(max-width: 699px)" srcSet="/pieces/sky/makkah-tall.avif" />
+              <img src="/pieces/sky/makkah-wide.avif" alt="" />
+            </picture>
+          </noscript>
           <ol>
             {shownDay().map(({ id, at, wide, tall, time, clock }) => (
               <li key={id} style={{ "--at": at.toFixed(4), "--shift-wide": wide, "--shift-tall": tall } as CSSProperties}>
