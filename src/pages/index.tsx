@@ -44,10 +44,10 @@ export default function Home() {
         <meta property="og:url" content={`${SITE}/`} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:image" content={`${SITE}/share.png`} />
+        <meta property="og:image" content={`${SITE}/share.jpg`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="The heading over nine strips, each cut from one of the nine rooms of the page" />
+        <meta property="og:image:alt" content="The heading over nine strips, one for each project: light on a wall, notes on the recitation, the day’s sky, the road from Makkah to Madinah, marbled paper, a page of hadith, a sound, the names of reciters and a canyon" />
         <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <Top />
