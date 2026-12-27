@@ -1,6 +1,7 @@
 // Fetches the script of a room when the reader is about a screen away from it.
 
 const ROOMS: Record<string, () => Promise<{ start: (room: HTMLElement) => void }>> = {
+  "noor-guide": () => import("./noor-guide.ts"),
   "tajweed-trainer": () => import("./tajweed-trainer.ts"),
   "salaat-widget": () => import("./salaat-widget.ts"),
   "islam-extension": () => import("./companion.ts"),
