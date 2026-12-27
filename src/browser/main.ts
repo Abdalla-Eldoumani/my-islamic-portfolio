@@ -5,9 +5,11 @@ const ROOMS: Record<string, () => Promise<{ start: (room: HTMLElement) => void }
   "tajweed-trainer": () => import("./tajweed-trainer.ts"),
   "salaat-widget": () => import("./salaat-widget.ts"),
   seerah: () => import("./seerah.ts"),
+  asmaa: () => import("./asmaa.ts"),
   "islam-extension": () => import("./companion.ts"),
   sukoon: () => import("./sukoon.ts"),
   maqra: () => import("./maqra.ts"),
+  "quran-content": () => import("./quran-content.ts"),
 };
 
 const near = new IntersectionObserver(
