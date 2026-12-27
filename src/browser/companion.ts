@@ -100,15 +100,19 @@ export async function start(room: HTMLElement): Promise<void> {
     settle();
   };
 
-  const family = getComputedStyle(text).fontFamily;
+  // The text is measured to set its size, so its letters have to be there first.
+  const letters = (font: string, style = "") => document.fonts.load(`${style} 17px ${getComputedStyle(book).getPropertyValue(font)}`);
   const [pages] = await Promise.all([
     fetch("/pieces/companion.json").then((answer) => answer.json() as Promise<Book>),
-    document.fonts.load(`17px ${family}`, "aا"),
-    document.fonts.load(`italic 17px ${family}`, "a"),
+    letters("--serif"),
+    letters("--serif", "italic"),
+    letters("--honorific"),
   ]);
   const at: Record<Kind, number> = { hadith: 0, dhikr: -1 };
   let kind: Kind = "hadith";
   let lang: Lang = "en";
+  // The Arabic ones are heavy, and most people never turn to a page that needs them.
+  const arabic = () => (lang === "ar" || kind === "dhikr" ? letters("--amiri") : null);
 
   // A page turns towards the spine, which is on the left in English and on the right in Arabic.
   const turnAway = () => {
@@ -136,9 +140,10 @@ export async function start(room: HTMLElement): Promise<void> {
     fit();
   };
 
-  const turnTo = (next: Kind) => {
+  const turnTo = async (next: Kind) => {
     kind = next;
     at[kind] = (at[kind] + 1) % pages[kind].length;
+    await arabic();
     turnAway();
     draw();
   };
@@ -176,8 +181,10 @@ export async function start(room: HTMLElement): Promise<void> {
     label();
   });
 
-  find<HTMLSelectElement>("select").addEventListener("change", ({ target }) => {
-    lang = (target as HTMLSelectElement).value as Lang;
+  const select = find<HTMLSelectElement>("select");
+  select.addEventListener("change", async () => {
+    lang = select.value as Lang;
+    await arabic();
     book.lang = lang;
     book.dir = lang === "ar" ? "rtl" : "ltr";
     const words = pages.words[lang];
