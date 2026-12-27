@@ -759,7 +759,7 @@ html[data-scripted] .sheet {
   overflow: clip;
   background: var(--leaf);
   color: var(--ink);
-  font: 15px/1.4 var(--serif), var(--amiri), serif;
+  font: 15px/1.4 var(--serif), var(--honorific), var(--amiri), serif;
 }
 
 @media (prefers-color-scheme: dark) {
