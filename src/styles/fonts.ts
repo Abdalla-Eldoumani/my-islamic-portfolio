@@ -7,6 +7,8 @@ export const kufam = localFont({ src: "../fonts/kufam.woff2", variable: "--kufam
 /** What stands under them. It comes from the letters on road signs. */
 export const overpass = localFont({ src: "../fonts/overpass.woff2", variable: "--overpass", weight: "400 500", display: "swap", adjustFontFallback: "Arial" });
 export const honorific = localFont({ src: "../fonts/honorific.woff2", variable: "--honorific", display: "swap", adjustFontFallback: false });
+/** The hadith at the bottom. */
+export const deeds = localFont({ src: "../fonts/deeds.woff2", variable: "--deeds", display: "swap", preload: false, adjustFontFallback: false });
 
 // Each room brings its project's letters, and they're fetched when the room is near.
 export const amiri = localFont({ src: "../fonts/amiri.woff2", variable: "--amiri", display: "swap", preload: false, adjustFontFallback: false });
