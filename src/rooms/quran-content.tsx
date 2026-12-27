@@ -7,8 +7,8 @@ export function QuranContent({ project }: { project: Project }) {
   return (
     <Room
       project={project}
-      place="beside"
-      foot={
+      place="opposite"
+      said={
         <>
           <p className="unseen" lang="ar" dir="rtl">
             {piece.text}
@@ -17,10 +17,12 @@ export function QuranContent({ project }: { project: Project }) {
             {piece.english}
             <span>Ash-Sharh {piece.verses}, Saheeh International. Read by Abdurrahman As-Sudais.</span>
           </p>
-          <button type="button" className="button scripted" data-says-playing="Stop the sound">
-            Play it with sound
-          </button>
         </>
+      }
+      foot={
+        <button type="button" className="button scripted" data-says-playing="Stop the sound">
+          Play it with sound
+        </button>
       }
       credit={
         <>
@@ -38,7 +40,7 @@ export function QuranContent({ project }: { project: Project }) {
         preload="none"
         controls
         playsInline
-        aria-label={`A video of Ash-Sharh ${piece.verses}, in which each word gets light as it’s recited`}
+        aria-label={`A video of Ash-Sharh ${piece.verses}, in which each word lights up as it’s recited`}
       />
     </Room>
   );
