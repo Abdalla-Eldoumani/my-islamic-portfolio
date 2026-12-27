@@ -1,6 +1,8 @@
 // Sahih Muslim 1631, copied from sunnah.com: the narrator's name through the closing quotation mark, with the
 // page's own directional marks left in place.
 const HADITH = `عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏"‏ إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ ‏"‏`;
+// A quotation mark stays on the line of its word.
+const MARKS = /(\u200f"\u200f \S+|\S+ \u200f"\u200f$)/;
 
 export function Bottom() {
   return (
@@ -8,7 +10,7 @@ export function Bottom() {
       <figure>
         <blockquote>
           <p lang="ar" dir="rtl">
-            {HADITH}
+            {HADITH.split(MARKS).map((part, i) => (i % 2 ? <span key={i} className="glued">{part}</span> : part))}
           </p>
           <p>
             Abu Huraira (Allah be pleased with him) reported Allah’s Messenger (<span lang="ar" dir="rtl" className="honorific">ﷺ</span>) as saying:
