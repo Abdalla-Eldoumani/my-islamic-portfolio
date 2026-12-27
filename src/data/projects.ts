@@ -27,10 +27,10 @@ export const projects: Project[] = [
     name: "Noor Guide",
     arabic: "نور",
     need: ["first lessons", ", for somebody new to Islam"],
-    says: "First lessons in Islam for new Muslims and for anyone who wants to know what Muslims believe. There are 51 of them in nine parts, in English, Arabic and French. Each part has its own hour of the day.",
+    says: "First lessons in Islam for new Muslims, and for anyone who wants to know what Muslims believe. There are 51 in nine parts, and each part has the light of its own hour. In English, Arabic and French.",
     links: [{ label: "Open Noor Guide", href: "https://noor-guide-dusky.vercel.app" }, code("noor-guide")],
     sources:
-      "The verses are from quran.com, and every verse and hadith links to its page. All 115 rulings were compared with books of fiqh, and each one names the page. No scholar has reviewed them yet, so the lessons send you to an imam or a teacher.",
+      "Every verse and hadith links to its page on quran.com or sunnah.com. The 115 rulings were compared with books of fiqh, and each names the page. No scholar has reviewed them yet, so the lessons send you to an imam or a teacher.",
   },
   {
     id: "tajweed-trainer",
