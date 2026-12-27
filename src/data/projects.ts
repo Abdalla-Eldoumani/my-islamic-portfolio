@@ -68,7 +68,7 @@ export const projects: Project[] = [
       { value: "42", label: "reciters, played verse by verse" },
     ],
     sources:
-      "Text and tajweed colouring come from the Quran.com API and are shown as returned. Audio is from Quran.com and EveryAyah. The lessons follow Hafs 'an 'Asim. A script checks that every verse a question quotes is really at the surah and ayah it names. Nobody has read the lesson rules against a book yet.",
+      "Text and tajweed colouring come from the Quran.com API and are shown as returned. Audio is from Quran.com and EveryAyah. The lessons follow Hafs 'an 'Asim. A script checks that every verse a question quotes is really at the surah and ayah it names. Every rule was compared with a printed tajweed mushaf and books on tajweed, which each lesson names. No teacher has checked them yet.",
     image: {
       src: "/projects/tajweed-trainer.webp",
       width: 1440,
@@ -93,11 +93,11 @@ export const projects: Project[] = [
       "An interactive reader for the life of the Prophet ﷺ in 49 events across three eras, in English, Arabic and French.",
     facts: [
       { value: "49", label: "events: 14 before prophethood, 18 Meccan, 17 Medinan" },
-      { value: "36", label: "Qur'an passages from published editions" },
+      { value: "35", label: "Qur'an passages from published editions" },
       { value: "54", label: "hadith references to 50 narrations, each with a review record the build checks" },
     ],
     sources:
-      "Qur'an passages are the Uthmani text, Saheeh International and Hamidullah. Hadith are shown as sunnah.com publishes them. Two that it doesn't carry have the project's own rendering, and the page says so.",
+      "Qur'an passages are the Uthmani text, Saheeh International and Hamidullah. Hadith are shown as sunnah.com publishes them. Two that it doesn't carry have the project's own rendering, and the page says so. Every account was compared with the books of seerah it names, and no scholar has reviewed it yet.",
     image: {
       src: "/projects/seerah.webp",
       width: 1440,
