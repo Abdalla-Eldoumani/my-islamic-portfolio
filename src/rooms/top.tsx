@@ -34,7 +34,7 @@ export function Top() {
           <Verse id="basmala" words={basmala.words} space={basmala.space} lines={[4]} />
         </p>
         <h1>Abdalla Eldoumani’s Islamic projects</h1>
-        <p>There are nine, and each one works right here on this page. They’re free, and so is their code.</p>
+        <p>There are nine, and each one shows you here what it does. They’re free, and so is their code.</p>
       </div>
       <Names />
     </header>
