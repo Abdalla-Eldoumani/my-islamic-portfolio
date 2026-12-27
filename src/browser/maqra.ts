@@ -3,6 +3,8 @@ import { play } from "./sound.ts";
 export function start(room: HTMLElement): void {
   let stop: (() => void) | null = null;
   let playing: HTMLElement | null = null;
+  const sorry = document.createElement("i");
+  sorry.textContent = " couldn’t be loaded";
 
   for (const name of room.querySelectorAll<HTMLAnchorElement>(".names a")) {
     // With a script the name plays here instead of opening the file.
@@ -13,6 +15,7 @@ export function start(room: HTMLElement): void {
       event.preventDefault();
       const again = playing === name;
       stop?.();
+      sorry.remove();
       if (again) return;
       playing = name;
       name.dataset.state = "coming";
@@ -22,7 +25,7 @@ export function start(room: HTMLElement): void {
         onStop: (failed) => {
           delete name.dataset.state;
           name.setAttribute("aria-pressed", "false");
-          name.title = failed ? "This recording couldn’t be loaded" : "";
+          if (failed) name.append(sorry);
           stop = playing = null;
         },
       });
