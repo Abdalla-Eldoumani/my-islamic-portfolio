@@ -2,8 +2,10 @@ import localFont from "next/font/local";
 
 // Cut down to the letters the page uses by scripts/cut-fonts.py. The licences lie beside the files.
 
-/** The page's own letters, Latin and Arabic. */
-export const kufam = localFont({ src: "../fonts/kufam.woff2", variable: "--kufam", weight: "400 500", display: "swap", adjustFontFallback: "Arial" });
+/** The signs, Latin and Arabic. */
+export const kufam = localFont({ src: "../fonts/kufam.woff2", variable: "--kufam", weight: "500", display: "swap", adjustFontFallback: "Arial" });
+/** What stands under them. It comes from the letters on road signs. */
+export const overpass = localFont({ src: "../fonts/overpass.woff2", variable: "--overpass", weight: "400 500", display: "swap", adjustFontFallback: "Arial" });
 export const honorific = localFont({ src: "../fonts/honorific.woff2", variable: "--honorific", display: "swap", adjustFontFallback: false });
 
 // Each room brings its project's letters, and they're fetched when the room is near.
