@@ -4,6 +4,7 @@ import { projects } from "@/data/projects";
 import { Bottom } from "@/rooms/bottom";
 import { Companion } from "@/rooms/companion";
 import { Maqra } from "@/rooms/maqra";
+import { NoorGuide } from "@/rooms/noor-guide";
 import { SalaatWidget } from "@/rooms/salaat-widget";
 import { Sukoon } from "@/rooms/sukoon";
 import { TajweedTrainer } from "@/rooms/tajweed-trainer";
@@ -13,6 +14,7 @@ import { Top } from "@/rooms/top";
 export const config: PageConfig = { unstable_runtimeJS: false };
 
 const ROOMS = {
+  "noor-guide": NoorGuide,
   "tajweed-trainer": TajweedTrainer,
   "salaat-widget": SalaatWidget,
   "islam-extension": Companion,
