@@ -57,10 +57,10 @@ export const projects: Project[] = [
     name: "Noor al-Seerah",
     arabic: "نور السيرة",
     need: ["the life of the Prophet ﷺ", ", on the land where it happened"],
-    says: "The life of the Prophet ﷺ in 49 events, on the land where they happened. This is the road of the Hijrah.",
+    says: "The life of the Prophet ﷺ in 49 events, on the land where they happened. This is the road of the Hijrah, from Makkah to Madinah.",
     links: [{ label: "Open Noor al-Seerah", href: "https://noor-al-seerah.vercel.app" }, code("seerah")],
     sources:
-      "Every account was compared with the books of seerah it names, and the hadith are as sunnah.com has them. No scholar has reviewed it yet.",
+      "The road joins the stops in Ibn Ishaq’s list whose places are known. They passed below Usfan and Amaj, on the side of the sea, and didn’t go through them. Every account on the site was compared with the books of seerah it names. No scholar has reviewed it yet.",
   },
   {
     id: "asmaa",
