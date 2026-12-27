@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 
-// Cut down to the letters the page uses by scripts/cut-fonts.py. The licences lie beside the files.
+// Cut down to the letters the page uses by scripts/cut-fonts.py. Whose they are is in src/fonts/OFL.txt.
 
 /** The signs, Latin and Arabic. */
 export const kufam = localFont({ src: "../fonts/kufam.woff2", variable: "--kufam", weight: "500", display: "swap", adjustFontFallback: "Arial" });
