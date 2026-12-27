@@ -4,6 +4,7 @@ const ROOMS: Record<string, () => Promise<{ start: (room: HTMLElement) => void }
   "noor-guide": () => import("./noor-guide.ts"),
   "tajweed-trainer": () => import("./tajweed-trainer.ts"),
   "salaat-widget": () => import("./salaat-widget.ts"),
+  seerah: () => import("./seerah.ts"),
   "islam-extension": () => import("./companion.ts"),
   sukoon: () => import("./sukoon.ts"),
   maqra: () => import("./maqra.ts"),
