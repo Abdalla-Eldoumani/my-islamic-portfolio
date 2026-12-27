@@ -2,6 +2,7 @@
   "name": "islamic-portfolio",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=22.6"
   },
@@ -12,6 +13,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
     "figures": "node --experimental-strip-types scripts/check-figures.mjs"
   },
   "dependencies": {
