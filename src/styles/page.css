@@ -134,6 +134,7 @@ html:not([data-scripted]) .scripted {
 .top > *,
 .sign,
 .thing,
+.said,
 .foot,
 .bottom > * {
   grid-column: a / end;
@@ -166,6 +167,10 @@ html:not([data-scripted]) .scripted {
 
 .thing {
   margin-block: 28px 20px;
+}
+
+.said {
+  margin-block-end: 14px;
 }
 
 .links {
@@ -381,31 +386,34 @@ html:not([data-scripted]) .scripted {
   }
 
   /* Beside it, from the fifth column, or behind it. The links and the sources stand at the foot of the room. */
-  .beside,
-  .behind {
-    grid-template-rows: auto 1fr;
+  :is(.beside, .opposite, .behind) {
+    grid-template-rows: auto 1fr auto;
   }
 
-  .beside > .sign,
-  .beside > .foot,
-  .behind > .sign,
-  .behind > .foot {
+  :is(.beside, .opposite, .behind) > :is(.sign, .said, .foot) {
     grid-column: a / span 4;
   }
 
-  .beside > .foot,
-  .behind > .foot {
+  .opposite > .said {
     align-self: end;
     margin-block-start: 32px;
   }
 
-  .beside > .foot .sources,
-  .behind > .foot .sources {
+  :is(.beside, .opposite, .behind) > .foot {
+    grid-row: 3;
+    margin-block-start: 32px;
+  }
+
+  .opposite > .said + .foot {
+    margin-block-start: 0;
+  }
+
+  :is(.beside, .opposite, .behind) > .foot > .sources {
     margin-block-start: 8px;
   }
 
-  .beside > .thing {
-    grid-area: 1 / b / span 2 / end;
+  :is(.beside, .opposite) > .thing {
+    grid-area: 1 / b / span 3 / end;
     margin: 0;
   }
 
@@ -446,6 +454,50 @@ html:not([data-scripted]) .scripted {
     grid-column: c / end;
     align-self: end;
     margin: 0;
+  }
+}
+
+/* A narrow thing at the right margin leaves room for the words on the same two lines as in the rooms above it. */
+@media (min-width: 1200px) {
+  .opposite {
+    --measure: min(4 * var(--column) + 3 * var(--gap), 8 * var(--column) + 6 * var(--gap) - var(--narrow));
+  }
+
+  .opposite > .sign,
+  .opposite > .foot {
+    display: grid;
+    grid-column: a / end;
+    grid-template-columns: subgrid;
+    align-items: first baseline;
+  }
+
+  .opposite > .sign h2,
+  .opposite > .foot > div {
+    grid-column: span 4;
+  }
+
+  .opposite > .sign p,
+  .opposite > .said,
+  .opposite > .foot > .sources {
+    grid-column: b / end;
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  .opposite > .sign {
+    grid-row: 1;
+  }
+
+  .opposite > .said {
+    grid-row: 2;
+    align-self: center;
+  }
+
+  /* Over the empty end of the foot, so that everything in it can be pressed. */
+  .opposite > .thing {
+    z-index: 1;
+    justify-self: end;
+    width: var(--narrow);
   }
 }
 
