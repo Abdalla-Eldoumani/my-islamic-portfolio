@@ -523,7 +523,7 @@ html[data-scripted] .sky:not([data-ready]) {
   --ink: #14171b;
   --soft: #2b3138;
   --road: #1c43ae;
-  --halo: rgb(226 225 222 / 0.86);
+  --halo: rgb(226 225 222 / 0.95);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -532,7 +532,7 @@ html[data-scripted] .sky:not([data-ready]) {
     --ink: #f4f5f6;
     --soft: #d3d7db;
     --road: #b9ccff;
-    --halo: rgb(66 71 77 / 0.7);
+    --halo: rgb(62 67 73 / 0.85);
   }
 }
 
