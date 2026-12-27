@@ -285,9 +285,10 @@ const PIECES = {
     const code = await readFile(from("islam-extension", "shared/hadith.js"), "utf8");
     const pin = code.match(/HADITH_PIN = '(\w+)'/)[1];
 
-    // Short ones, so that the Arabic fits on a page with its chain too. The numbers are the dataset's. For Muslim
-    // they aren't sunnah.com's, so the extension works those out.
-    const HADITH = [["bukhari", 6011], ["bukhari", 6125], ["muslim", 6643], ["bukhari", 7376], ["bukhari", 4006], ["bukhari", 6168]];
+    // Short ones, so that the Arabic fits on a page with its chain too, and none that ends inside a quotation: the
+    // dataset leaves out the mark that would close it. The numbers are the dataset's. For Muslim they aren't
+    // sunnah.com's, so the extension works those out.
+    const HADITH = [["bukhari", 2446], ["bukhari", 6462], ["muslim", 2420], ["bukhari", 6005], ["bukhari", 6015], ["bukhari", 3563]];
     const ADHKAR = [0, 5, 6, 10, 4];
 
     // As the popup cuts a line: Arabic inside English on its own, words that stay together, and a doubled space
