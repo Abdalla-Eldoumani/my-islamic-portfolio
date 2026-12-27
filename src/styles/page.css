@@ -398,15 +398,15 @@ html:not([data-scripted]) .scripted {
     margin: 0;
   }
 
+  .behind {
+    isolation: isolate;
+  }
+
   .behind > .thing {
     position: absolute;
     inset: 0;
+    z-index: -1;
     margin: 0;
-  }
-
-  .behind > .sign,
-  .behind > .foot {
-    position: relative;
   }
 
   .whose {
