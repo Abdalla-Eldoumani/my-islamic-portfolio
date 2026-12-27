@@ -38,7 +38,7 @@ export function Footer() {
               <blockquote>
                 <p className="font-display text-2xl leading-snug text-pretty text-ink-2">
                   &ldquo;And who is better in speech than one who invites to
-                  Allah and does righteousness and says, &lsquo;Indeed, I am of
+                  Allāh and does righteousness and says, &lsquo;Indeed, I am of
                   the Muslims.&rsquo;&rdquo;
                 </p>
               </blockquote>
