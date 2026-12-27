@@ -1,6 +1,6 @@
 # My Islamic portfolio
 
-One page with my nine Islamic projects, and each one works right there on the page. You can move the light on a wall through the day, hear a verse with its tajweed marked, see today's prayers in your city, follow the road of the Hijrah, or take the music out of a recording.
+One page with my nine Islamic projects, and each one shows there what it does. You can move the light on a wall through the day, hear a verse with its tajweed marked, see today's prayers in your city, follow the road of the Hijrah, or see the music come out of a recording.
 
 ![The first screen: the heading and the names of the nine projects, and under them Noor Guide with the light of a window on a wall](docs/top.jpg)
 
