@@ -3,7 +3,6 @@
 //   node --experimental-strip-types scripts/gather.mjs ..                 clones of the projects beside this one
 //   node --experimental-strip-types scripts/gather.mjs .. asmaa maqra     only these pieces
 //   node --experimental-strip-types scripts/gather.mjs .. --peaks peaks.json
-//   node --experimental-strip-types scripts/gather.mjs .. --video 94-5-6.mp4
 //   node --experimental-strip-types scripts/gather.mjs .. --cache folder   keep what's fetched, and use it again
 //
 // The verses and their translation come from the Quran.com API, the mushaf's fonts from the Quran Foundation,
@@ -21,7 +20,6 @@ const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args.splice(args.indexOf(name), 2)[1] : null);
 const peaks = option("--peaks");
 const cache = option("--cache");
-const video = option("--video");
 const [clones, ...only] = args;
 if (!clones) throw new Error("say where the clones of the projects are");
 
@@ -337,8 +335,8 @@ const PIECES = {
   },
 
   async video() {
-    if (!video) return null;
-    // A video as the project renders it, made small enough for a page, and its first picture.
+    // The project's own sample, made small enough for a page, and its first picture.
+    const video = from("quran-content", "docs/94-5-6.mp4");
     const { sharp, to } = await pictures("video");
     const ffmpeg = (...args) => execFileSync("ffmpeg", ["-v", "error", "-y", "-i", video, ...args]);
     const still = path.join(scratch, "first.png");
