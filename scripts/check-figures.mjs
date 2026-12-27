@@ -146,8 +146,9 @@ for (const [i, [collection, entry]] of companion.entries.entries()) {
   }
 }
 
-// Marks that only turn the direction, and the spaces around them, differ from one copy to the next.
-const bare = (text) => text.replace(/[\u200e\u200f\s]+/g, " ").trim();
+// Two copies can differ in the marks that turn the direction, the spaces around them, and which of two signs on a
+// letter comes first.
+const bare = (text) => text.normalize("NFC").replace(/[\u200e\u200f\s]+/g, " ").trim();
 const [, deeds] = (await readFile(new URL("../src/rooms/bottom.tsx", import.meta.url), "utf8")).match(/const HADITH = `([^`]+)`/);
 check(bare(await dataset("ara-muslim", 4223)).includes(bare(deeds)), "the bottom: Sahih Muslim 1631 isn't the dataset's");
 
