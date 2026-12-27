@@ -6,6 +6,7 @@ import { Companion } from "@/rooms/companion";
 import { Maqra } from "@/rooms/maqra";
 import { NoorGuide } from "@/rooms/noor-guide";
 import { SalaatWidget } from "@/rooms/salaat-widget";
+import { Seerah } from "@/rooms/seerah";
 import { Sukoon } from "@/rooms/sukoon";
 import { TajweedTrainer } from "@/rooms/tajweed-trainer";
 import { Top } from "@/rooms/top";
@@ -17,6 +18,7 @@ const ROOMS = {
   "noor-guide": NoorGuide,
   "tajweed-trainer": TajweedTrainer,
   "salaat-widget": SalaatWidget,
+  seerah: Seerah,
   "islam-extension": Companion,
   sukoon: Sukoon,
   maqra: Maqra,
