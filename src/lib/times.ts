@@ -153,8 +153,8 @@ export function prayerTimes(year: number, month: number, day: number, latitude: 
     isha,
   };
   const whole = (name: Prayer) => {
-    const added = exact[name] + (method.add?.[name] ?? 0) * 60_000;
-    const seconds = Math.floor(added / 1000) % 60;
+    const added = Math.floor(exact[name] / 1000) * 1000 + (method.add?.[name] ?? 0) * 60_000;
+    const seconds = (added / 1000) % 60;
     return added + (method.up || seconds >= 30 ? 60 - seconds : -seconds) * 1000;
   };
   return { fajr: whole("fajr"), sunrise: whole("sunrise"), dhuhr: whole("dhuhr"), asr: whole("asr"), maghrib: whole("maghrib"), isha: whole("isha") };
