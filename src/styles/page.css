@@ -238,6 +238,7 @@ html:not([data-scripted]) .scripted {
 
 .bottom blockquote p[lang="ar"] {
   font: 26px/54px var(--amiri), serif;
+  text-wrap: pretty;
 }
 
 .bottom blockquote p + p {
