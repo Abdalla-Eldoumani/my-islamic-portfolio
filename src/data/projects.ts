@@ -126,7 +126,7 @@ export const projects: Project[] = [
       { value: "0", label: "dependencies and no build step" },
     ],
     sources:
-      "The names and their order follow the list in Jami' at-Tirmidhi 3507, with al-Ahad added at number 67. sunnah.com gives that hadith the grading da'if. The meanings and reflections are explanation, and no single source is recorded for them.",
+      "The names and their order follow the list in Jami' at-Tirmidhi 3507, which al-Albani graded da'if, with al-Ahad added at number 67. The meanings and reflections are the project's own words, written from the scholars' books. names.js lists the pages for each name, and says whether the name stands in the Qur'an, in a hadith or only in that list.",
     image: {
       src: "/projects/asmaa.webp",
       width: 1440,
@@ -155,7 +155,7 @@ export const projects: Project[] = [
       { value: "0", label: "accounts, analytics or tracking" },
     ],
     sources:
-      "Hadith are from Sahih al-Bukhari and Sahih Muslim and link to sunnah.com. Reciters come from Quran.com, MP3Quran and Al-Quran Cloud. For adhkar taken from hadith, the English line is the project's own rendering unless the source line says it is from sunnah.com.",
+      "Hadith are from Sahih al-Bukhari and Sahih Muslim and link to sunnah.com. Reciters come from Quran.com, MP3Quran and Al-Quran Cloud. Each dhikr has the Arabic of the verse or the hadith it names. The popup says whose translation it shows, and how al-Albani graded a hadith that isn't in al-Bukhari or Muslim.",
     image: {
       src: "/projects/extension.webp",
       width: 1440,
@@ -247,7 +247,7 @@ export const projects: Project[] = [
       { value: "3.5 yrs", label: "of daily videos at one a day" },
     ],
     sources:
-      "Arabic text and audio come from AlQuran Cloud, and the text is drawn as returned. Word timing is measured from the audio with faster-whisper. Footage is from Pexels. The daily posting workflow is switched off for now.",
+      "The Arabic text comes from the Quran.com API and is drawn as returned. The recitations come from AlQuran Cloud. Word timing is measured from the audio with faster-whisper. Footage is from Pexels. The daily posting workflow is switched off for now.",
     image: {
       src: "/projects/quran-content.webp",
       width: 1440,
