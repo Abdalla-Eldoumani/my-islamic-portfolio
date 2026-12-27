@@ -31,7 +31,7 @@ const ROOMS = {
 const SITE = "https://my-islamic-portfolio.vercel.app";
 const TITLE = "Abdalla Eldoumani’s Islamic projects";
 const DESCRIPTION =
-  "Nine free projects, each one working right on the page: first lessons in Islam, tajweed, the prayer times, the life of the Prophet ﷺ, the 99 names, a browser extension, an app that takes music out, an archive of recitations and verse videos.";
+  "Nine free projects, and each one shows what it does: first lessons in Islam, tajweed, the prayer times, the life of the Prophet ﷺ, the 99 names, a browser extension, an app that takes music out, an archive of recitations and verse videos.";
 
 export default function Home() {
   return (
