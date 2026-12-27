@@ -180,6 +180,21 @@ html:not([data-hour]) #noor-guide [data-when="morning"],
     var(--ink);
 }
 
+/* What has the focus is the window. */
+.hours input:focus-visible {
+  outline: none;
+}
+
+.hours input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.hours input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 @media (min-width: 1000px) {
   /* The wall is as high as the room. */
   #noor-guide > .thing {
@@ -661,6 +676,7 @@ html[data-scripted] .sheet {
   cursor: pointer;
 }
 
+.sheet picture,
 .sheet img {
   position: absolute;
   inset: 0;
