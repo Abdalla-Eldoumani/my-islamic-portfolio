@@ -67,10 +67,10 @@ export const projects: Project[] = [
     name: "Asmaa",
     arabic: "أسماء",
     need: ["the 99 names of Allah", ", to learn and to study"],
-    says: "The 99 names of Allah, each on its own sheet of marbled paper, with its meaning and what the scholars say about it. You can study them and quiz yourself, in English, Arabic and French.",
+    says: "The 99 names of Allah, each on its own sheet of marbled paper, with its meaning and what the scholars say about it. You can study them and take a quiz, in English, Arabic and French.",
     links: [{ label: "Open Asmaa", href: "https://asmaa-alpha.vercel.app" }, code("asmaa")],
     sources:
-      "The names follow the list in at-Tirmidhi 3507, which al-Albani graded da’if, with al-Ahad added. The meanings are my own words, written from the scholars’ books, and every name says which pages they’re from and whether it stands in the Qur’an, in a hadith or only in that list.",
+      "The names follow the list in at-Tirmidhi 3507, which al-Albani graded da’if, with al-Ahad added. Every meaning is my wording of what a scholar says in his book, and the site links the page. It also says whether a name stands in the Qur’an, in a hadith or only in that list.",
   },
   {
     id: "islam-extension",
@@ -113,8 +113,9 @@ export const projects: Project[] = [
     name: "Quran Verse Videos",
     arabic: "فيديوهات آيات القرآن",
     need: ["videos of verses", ", made from a recitation"],
-    says: "A Python tool that makes videos like this one. The words get light as they’re recited. It has all 6,236 ayahs in 1,282 passages.",
+    says: "Makes videos like this one. Each word gets light as it’s recited, over footage of the land. It’s a Python program, and it knows all 6,236 ayahs, in 1,282 passages.",
     links: [code("quran-content")],
-    sources: "The Arabic is quran.com’s, drawn as it comes in the letters of the Madinah mushaf. The recitations are from AlQuran Cloud.",
+    sources:
+      "The letters are the ones of the Madinah mushaf, and the text comes from quran.com. The recitations are from AlQuran Cloud.",
   },
 ];
