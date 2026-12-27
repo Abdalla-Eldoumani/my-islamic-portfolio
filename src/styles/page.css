@@ -215,6 +215,11 @@ html:not([data-scripted]) .scripted {
   text-wrap: balance;
 }
 
+/* The page that isn't there has no basmala over its heading. */
+.whose h1:first-child {
+  margin-block-start: -6px;
+}
+
 .top nav {
   margin-block-start: 18px;
 }
