@@ -62,6 +62,11 @@ ol {
   list-style: none;
 }
 
+/* A last line with one word on it looks like a mistake. */
+p {
+  text-wrap: pretty;
+}
+
 h1,
 h2,
 h3,
@@ -238,7 +243,7 @@ html:not([data-scripted]) .scripted {
 
 .bottom blockquote p[lang="ar"] {
   font: 26px/54px var(--deeds), serif;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .bottom blockquote p + p {
