@@ -9,10 +9,12 @@ interface RoomProps {
   children: ReactNode;
   /** What stands over the links at the foot of the room. */
   foot?: ReactNode;
+  /** Whom the licence of a map or a font asks to name. */
+  credit?: ReactNode;
 }
 
 /** The sign on the door, the same for all nine: the name in two scripts, a sentence, the links, the sources. */
-export function Room({ project, place, children, foot }: RoomProps) {
+export function Room({ project, place, children, foot, credit }: RoomProps) {
   const { id, name, arabic, says, links, sources } = project;
   return (
     <section id={id} className={`room ${place}`} aria-labelledby={`${id}-name`}>
@@ -44,6 +46,7 @@ export function Room({ project, place, children, foot }: RoomProps) {
         </div>
         <p className="sources">
           <Said>{sources}</Said>
+          {credit && <> {credit}</>}
         </p>
       </footer>
     </section>
