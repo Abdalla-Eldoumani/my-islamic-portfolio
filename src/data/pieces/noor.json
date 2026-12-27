@@ -1,0 +1,13 @@
+{
+  "parts": [
+    {"hour":"before-dawn","title":"What Muslims Believe","lessons":7},
+    {"hour":"sunrise","title":"The Five Pillars of Islam","lessons":6},
+    {"hour":"morning","title":"Wudu: Purification for Prayer","lessons":5},
+    {"hour":"noon","title":"Salah: How to Pray","lessons":7},
+    {"hour":"afternoon","title":"Essential Surahs","lessons":7},
+    {"hour":"late","title":"Daily Supplications","lessons":7},
+    {"hour":"last-light","title":"Purity beyond wudu","lessons":4},
+    {"hour":"dusk","title":"Prayer in practice","lessons":4},
+    {"hour":"night","title":"When a Muslim dies","lessons":4}
+  ]
+}
