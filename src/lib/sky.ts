@@ -103,8 +103,8 @@ export function skyColour(sun: number, look: number): Colour {
 // and the opposite edge is straight overhead.
 export function paintSky(canvas: HTMLCanvasElement, sunAt: (share: number) => number, upright: boolean): void {
   const context = canvas.getContext('2d');
-  if (!context) return;
   const { width, height } = canvas;
+  if (!context || !width || !height) return;
   const image = context.createImageData(width, height);
   const [length, depth] = upright ? [height, width] : [width, height];
 
