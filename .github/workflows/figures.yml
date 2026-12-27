@@ -1,6 +1,6 @@
 name: Figures
 
-# Counts the figures on the plates again from the projects' repositories.
+# Compares what the page says and shows with the projects' repositories and with quran.com.
 on:
   push:
     branches: [main]
