@@ -1,0 +1,441 @@
+/*
+  The page puts up the signs. It has one typeface (Kufam), two sizes, and three lines to stand things on:
+  the left margin (a), the fifth column (b) and the ninth (c). Everything else belongs to the rooms, in rooms.css.
+*/
+
+:root {
+  color-scheme: light dark;
+}
+
+.page {
+  container-type: inline-size;
+
+  --large: 500 2rem/2.375rem var(--kufam), sans-serif;
+  --plain: 400 1.0625rem/1.5625rem var(--kufam), sans-serif;
+  --side: 20px;
+  --gap: 0px;
+
+  --paper: #ffffff;
+  --ink: #111111;
+  --soft: #4d4d4d;
+
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--plain);
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --paper: #151515;
+    --ink: #ececec;
+    --soft: #b3b3b3;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Things that do nothing without a script aren't there without one. */
+html:not([data-scripted]) .scripted {
+  display: none;
+}
+
+.honorific {
+  font-family: var(--honorific), serif;
+  line-height: 1;
+}
+
+.verse {
+  display: block;
+  fill: currentColor;
+}
+
+/* ---- the grid -------------------------------------------------------- */
+
+/* One column on a phone and on a tablet. */
+.top,
+.room,
+.bottom {
+  display: grid;
+  grid-template-columns: [edge] var(--side) [a] minmax(0, 1fr) [end] var(--side) [far];
+}
+
+.top > *,
+.sign,
+.thing,
+.foot,
+.bottom > * {
+  grid-column: a / end;
+}
+
+/* ---- the sign on the door -------------------------------------------- */
+
+.room {
+  position: relative;
+  padding-block: 40px 36px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sign h2 {
+  font: var(--large);
+  text-wrap: balance;
+}
+
+.sign h2 span {
+  display: block;
+  /* The Arabic name starts on the same line as the Latin one. */
+  text-align: left;
+}
+
+.sign p {
+  max-width: 36em;
+  margin-block-start: 14px;
+}
+
+.thing {
+  margin-block: 28px 20px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 9px;
+  font-weight: 500;
+}
+
+.sources {
+  max-width: 40em;
+  margin-block-start: 6px;
+  color: var(--soft);
+}
+
+.button {
+  display: inline-block;
+  min-height: 44px;
+  margin-block-end: 6px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+}
+
+/* ---- the top --------------------------------------------------------- */
+
+.top {
+  padding-block: 28px 30px;
+}
+
+.basmala .verse {
+  height: 32px;
+  margin-inline-start: -2px;
+}
+
+.whose h1 {
+  margin-block: 14px 10px;
+  font: var(--large);
+  text-wrap: balance;
+}
+
+.top nav {
+  margin-block-start: 18px;
+}
+
+.top li a {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 500;
+}
+
+/* On a phone each room says what it's for a moment later. */
+.need {
+  display: none;
+}
+
+/* ---- the bottom ------------------------------------------------------ */
+
+.bottom {
+  padding-block: 44px 48px;
+}
+
+.bottom blockquote p[lang="ar"] {
+  font: 26px/54px var(--amiri), serif;
+}
+
+.bottom blockquote p + p {
+  margin-block-start: 14px;
+}
+
+.bottom figcaption {
+  margin-block-start: 8px;
+  color: var(--soft);
+}
+
+.bottom > div {
+  margin-block-start: 28px;
+}
+
+.bottom > div p + p {
+  margin-block-start: 14px;
+}
+
+/* ---- from a tablet up ------------------------------------------------ */
+
+@media (min-width: 600px) {
+  .page {
+    --large: 500 2.625rem/3rem var(--kufam), sans-serif;
+    --plain: 400 1.125rem/1.6875rem var(--kufam), sans-serif;
+    --side: 40px;
+  }
+
+  .room {
+    padding-block: 56px 48px;
+  }
+
+  .top {
+    padding-block: 44px 48px;
+  }
+
+  .basmala .verse {
+    height: 38px;
+  }
+
+  .whose h1 {
+    margin-block: 20px 14px;
+  }
+
+  .top nav,
+  .top ul,
+  .top li {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .top nav {
+    grid-template-columns: auto 1fr;
+    column-gap: 32px;
+    margin-block-start: 28px;
+  }
+
+  .top ul,
+  .top li {
+    grid-column: 1 / -1;
+  }
+
+  .top li a {
+    justify-self: start;
+    padding-block: 3px;
+  }
+
+  .need {
+    display: block;
+    padding-block: 3px;
+  }
+
+  .bottom {
+    padding-block: 60px 64px;
+  }
+
+  .bottom blockquote p[lang="ar"] {
+    font-size: 30px;
+    line-height: 62px;
+  }
+}
+
+/* ---- twelve columns -------------------------------------------------- */
+
+@media (min-width: 1000px) {
+  .page {
+    --side: 56px;
+    --gap: 24px;
+    /* Measured from the page, so the rooms can count in columns too. */
+    --column: min(1280px / 12 - 11 / 12 * var(--gap), (100cqw - 2 * var(--side) - 13 * var(--gap)) / 12);
+  }
+
+  .top,
+  .room,
+  .bottom {
+    grid-template-columns:
+      [edge] minmax(var(--side), 1fr) [a] repeat(4, minmax(0, var(--column))) [b] repeat(4, minmax(0, var(--column)))
+      [c] repeat(4, minmax(0, var(--column))) [end] minmax(var(--side), 1fr) [far];
+    column-gap: var(--gap);
+  }
+
+  .sources {
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Under the sign, from margin to margin. */
+  .across > .sign,
+  .across > .foot {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: first baseline;
+  }
+
+  .across > .sign h2,
+  .across > .foot > div {
+    grid-column: span 4;
+  }
+
+  .across > .sign p,
+  .across > .foot > .sources {
+    grid-column: span 6;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Beside it, from the fifth column, or behind it. The links and the sources stand at the foot of the room. */
+  .beside,
+  .behind {
+    grid-template-rows: auto 1fr;
+  }
+
+  .beside > .sign,
+  .beside > .foot,
+  .behind > .sign,
+  .behind > .foot {
+    grid-column: a / span 4;
+  }
+
+  .beside > .foot,
+  .behind > .foot {
+    align-self: end;
+    margin-block-start: 32px;
+  }
+
+  .beside > .foot .sources,
+  .behind > .foot .sources {
+    margin-block-start: 8px;
+  }
+
+  .beside > .thing {
+    grid-area: 1 / b / span 2 / end;
+    margin: 0;
+  }
+
+  .behind > .thing {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .behind > .sign,
+  .behind > .foot {
+    position: relative;
+  }
+
+  .whose {
+    grid-column: a / span 4;
+  }
+
+  .top nav {
+    grid-column: b / end;
+    grid-template-columns: subgrid;
+    margin: 0;
+  }
+
+  .top li a {
+    grid-column: span 3;
+  }
+
+  .need {
+    grid-column: span 5;
+  }
+
+  .bottom figure {
+    grid-column: a / span 7;
+  }
+
+  .bottom > div {
+    grid-column: c / end;
+    align-self: end;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
