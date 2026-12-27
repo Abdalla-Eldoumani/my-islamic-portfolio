@@ -1,6 +1,7 @@
 /*
-  The page puts up the signs. It has one typeface (Kufam), two sizes, and three lines to stand things on:
-  the left margin (a), the fifth column (b) and the ninth (c). Everything else belongs to the rooms, in rooms.css.
+  The page puts up the signs: Kufam for the names, Overpass for what stands under them, two sizes, and three
+  lines to stand things on, which are the left margin (a), the fifth column (b) and the ninth (c). Everything
+  else belongs to the rooms, in rooms.css.
 */
 
 :root {
@@ -11,7 +12,7 @@
   container-type: inline-size;
 
   --large: 500 2rem/2.375rem var(--kufam), sans-serif;
-  --plain: 400 1.0625rem/1.5625rem var(--kufam), sans-serif;
+  --plain: 400 1.0625rem/1.5625rem var(--overpass), sans-serif;
   --side: 20px;
   --gap: 0px;
 
@@ -215,12 +216,17 @@ html:not([data-scripted]) .scripted {
 
 .top li a {
   display: inline-block;
-  padding-block: 8px;
+  margin-inline-end: 10px;
+  padding-block: 7px;
   font-weight: 500;
 }
 
-/* On a phone each room says what it's for a moment later. */
+/* A phone has room for the first words. */
 .need {
+  color: var(--soft);
+}
+
+.need .rest {
   display: none;
 }
 
@@ -256,7 +262,7 @@ html:not([data-scripted]) .scripted {
 @media (min-width: 600px) {
   .page {
     --large: 500 2.625rem/3rem var(--kufam), sans-serif;
-    --plain: 400 1.125rem/1.6875rem var(--kufam), sans-serif;
+    --plain: 400 1.125rem/1.6875rem var(--overpass), sans-serif;
     --side: 40px;
   }
 
@@ -296,12 +302,17 @@ html:not([data-scripted]) .scripted {
 
   .top li a {
     justify-self: start;
+    margin: 0;
     padding-block: 3px;
   }
 
   .need {
-    display: block;
     padding-block: 3px;
+    color: inherit;
+  }
+
+  .need .rest {
+    display: inline;
   }
 
   .bottom {
