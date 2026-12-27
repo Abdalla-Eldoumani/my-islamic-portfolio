@@ -10,8 +10,8 @@ export interface Project {
   id: string;
   name: string;
   arabic: string;
-  /** What somebody would come to it for, in the list at the top. */
-  need: string;
+  /** What somebody would come to it for, in the list at the top. A phone shows the first part. */
+  need: [first: string, rest?: string];
   /** What it does. */
   says: string;
   links: Link[];
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     id: "noor-guide",
     name: "Noor Guide",
     arabic: "نور",
-    need: "first lessons, for somebody new to Islam",
+    need: ["first lessons", ", for somebody new to Islam"],
     says: "First lessons in Islam for new Muslims and for anyone who wants to know what Muslims believe. There are 51 of them in nine parts, in English, Arabic and French. Each part has its own hour of the day.",
     links: [{ label: "Open Noor Guide", href: "https://noor-guide-dusky.vercel.app" }, code("noor-guide")],
     sources:
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     id: "tajweed-trainer",
     name: "Tajweed Trainer",
     arabic: "معلّم التجويد",
-    need: "reciting the Qur’an properly",
+    need: ["reciting the Qur’an", " properly"],
     says: "Teaches you to recite the Qur’an properly. The words under the letters say what to do with them, here and on all 604 pages of its mushaf. It has nine lessons, 276 questions and 41 reciters.",
     links: [{ label: "Open Tajweed Trainer", href: "https://tajweedtrainer.vercel.app" }, code("tajweed-trainer")],
     sources:
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     id: "salaat-widget",
     name: "Salaat Widget",
     arabic: "أداة مواقيت الصلاة",
-    need: "the five prayers, on the edge of your screen",
+    need: ["the five prayers", ", on the edge of your screen"],
     says: "Sits on the edge of your computer’s screen and shows the five prayers on today’s sky, from midnight to midnight. It counts down to the next one and plays the adhan you choose. For Windows, macOS and Linux.",
     links: [{ label: "Download it", href: "https://github.com/Abdalla-Eldoumani/salaat-widget/releases/latest" }, code("salaat-widget")],
     sources:
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     id: "seerah",
     name: "Noor al-Seerah",
     arabic: "نور السيرة",
-    need: "the life of the Prophet ﷺ, on the land where it happened",
+    need: ["the life of the Prophet ﷺ", ", on the land where it happened"],
     says: "The life of the Prophet ﷺ in 49 events, on the land where they happened. This is the road of the Hijrah.",
     links: [{ label: "Open Noor al-Seerah", href: "https://noor-al-seerah.vercel.app" }, code("seerah")],
     sources:
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     id: "asmaa",
     name: "Asmaa",
     arabic: "أسماء",
-    need: "learning the 99 names of Allah",
+    need: ["the 99 names of Allah", ", to learn and to study"],
     says: "The 99 names of Allah, each on its own sheet of marbled paper, with its meaning and what the scholars say about it. You can study them and quiz yourself, in English, Arabic and French.",
     links: [{ label: "Open Asmaa", href: "https://asmaa-alpha.vercel.app" }, code("asmaa")],
     sources:
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     id: "islam-extension",
     name: "Qur’an & Sunnah Companion",
     arabic: "رفيق القرآن والسنة",
-    need: "a hadith or a dhikr, in your browser",
+    need: ["a hadith", " or a dhikr, in your browser"],
     says: "A browser extension the size of a pocket book. It opens on a hadith or on one of 28 adhkar, plays the Qur’an, and can remind you to make dhikr. In English, French and Arabic.",
     links: [
       {
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     id: "sukoon",
     name: "Sukoon",
     arabic: "سكون",
-    need: "hearing a lecture without the music under it",
+    need: ["a lecture without music", " under it"],
     says: "Takes the music out of a lecture, a recitation or a family video and keeps the voices. It runs on your own computer, and nothing you put in it leaves it.",
     links: [{ label: "How to install it", href: "https://github.com/Abdalla-Eldoumani/sukoon#install" }, code("sukoon")],
     sources:
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     id: "maqra",
     name: "Maqra",
     arabic: "مَقْرَأ",
-    need: "recitations, for an app you’re building",
+    need: ["recitations", ", for an app you’re building"],
     says: "A copy of everyayah.com, the Qur’an read verse by verse by 43 reciters, for anybody building an app that plays it. Press a name to hear this verse in that voice.",
     links: [{ label: "The recordings", href: "https://huggingface.co/maqra-project" }, code("maqra")],
     sources:
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     id: "quran-content",
     name: "Quran Verse Videos",
     arabic: "فيديوهات آيات القرآن",
-    need: "making videos of verses",
+    need: ["videos of verses", ", made from a recitation"],
     says: "A Python tool that makes videos like this one. The words get light as they’re recited. It has all 6,236 ayahs in 1,282 passages.",
     links: [code("quran-content")],
     sources: "The Arabic is quran.com’s, drawn as it comes in the letters of the Madinah mushaf. The recitations are from AlQuran Cloud.",
