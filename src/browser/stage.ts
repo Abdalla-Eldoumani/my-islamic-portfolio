@@ -10,3 +10,6 @@ export function take(stop: () => void): void {
 export function leave(stop: () => void): void {
   if (current === stop) current = null;
 }
+
+/** For what starts by itself. It never stops something a reader has started. */
+export const free = () => current === null;
