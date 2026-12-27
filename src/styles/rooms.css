@@ -626,6 +626,97 @@ html[data-scripted] .sky:not([data-ready]) {
   }
 }
 
+/* ---- Asmaa: one name on its sheet ---------------------------------------- */
+
+#asmaa {
+  --paper: #ffffff;
+  --ink: #1b1a18;
+  --soft: #5a5853;
+}
+
+@media (prefers-color-scheme: dark) {
+  #asmaa {
+    --paper: #191918;
+    --ink: #e9e6df;
+    --soft: #a8a49b;
+  }
+}
+
+#asmaa > .thing {
+  grid-column: edge / far;
+}
+
+/* The name's size is measured from its sheet, and the plain piece of paper from the name, as on the site. */
+.sheet {
+  container-type: size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 300px;
+  overflow: hidden;
+  background: var(--dyed);
+}
+
+html[data-scripted] .sheet {
+  cursor: pointer;
+}
+
+.sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheet svg {
+  position: relative;
+  width: calc(3.15 * min(25cqh, 20cqw));
+  background: var(--dyed);
+  fill: #1b1a18;
+}
+
+.name {
+  margin-block-end: 12px;
+}
+
+.name p:first-child {
+  font-weight: 500;
+}
+
+.name a {
+  color: var(--soft);
+}
+
+@media (min-width: 600px) {
+  .sheet {
+    height: 440px;
+  }
+}
+
+@media (min-width: 1000px) {
+  #asmaa > .thing {
+    grid-column: b / far;
+    margin-block: -56px -48px;
+  }
+
+  .sheet {
+    height: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  /* At night the papers are a little darker, as on the site. */
+  .sheet {
+    --night: color-mix(in srgb, var(--dyed) 74%, #191918);
+
+    background: var(--night);
+  }
+
+  .sheet img { filter: brightness(0.86); }
+  .sheet svg { background: var(--night); }
+}
+
 /* ---- the Companion: a page of a pocket book ------------------------------ */
 
 #islam-extension {
@@ -1062,5 +1153,41 @@ html[data-scripted] .sky:not([data-ready]) {
   .names {
     grid-column: 1 / -1;
     margin-block-start: 28px;
+  }
+}
+
+/* ---- Quran Verse Videos: the picture is as tall as the room -------------- */
+
+#quran-content {
+  --paper: #000000;
+  --ink: #f2f0ec;
+  --soft: #b4b0a8;
+}
+
+#quran-content .meaning {
+  margin-block-end: 14px;
+}
+
+#quran-content video {
+  display: block;
+  width: 100%;
+  max-width: 411px;
+  height: auto;
+  object-fit: cover;
+}
+
+html[data-scripted] #quran-content video {
+  cursor: pointer;
+}
+
+@media (min-width: 1000px) {
+  #quran-content > .thing {
+    grid-column: c / end;
+    margin-block: -56px -48px;
+  }
+
+  #quran-content video {
+    max-width: none;
+    height: 100%;
   }
 }
