@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "outDir": "public/js",
+    "rootDir": "src",
+    "target": "es2022",
+    "module": "es2022",
+    "removeComments": true,
+    "rewriteRelativeImportExtensions": true,
+    "plugins": [],
+    "types": []
+  },
+  "include": ["src/browser/**/*.ts"]
+}
