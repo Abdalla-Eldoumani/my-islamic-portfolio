@@ -41,6 +41,158 @@
   pointer-events: none;
 }
 
+/* ---- Noor Guide: the light on a wall ------------------------------------ */
+
+/* Each hour has the colours it has on the site, and night is dark for everybody. */
+#noor-guide,
+[data-hour="morning"] #noor-guide { --paper: #eff1f4; --ink: #1b2025; --soft: #495158; }
+[data-hour="before-dawn"] #noor-guide { --paper: #e8eefa; --ink: #191f2d; --soft: #485061; }
+[data-hour="sunrise"] #noor-guide { --paper: #f6ebe8; --ink: #291b18; --soft: #5d4b47; }
+[data-hour="noon"] #noor-guide { --paper: #f3f6fb; --ink: #1b1f27; --soft: #4a505b; }
+[data-hour="afternoon"] #noor-guide { --paper: #f1f0f4; --ink: #201e25; --soft: #514e58; }
+[data-hour="late"] #noor-guide { --paper: #efeee7; --ink: #211f16; --soft: #535043; }
+[data-hour="last-light"] #noor-guide { --paper: #f4ebf1; --ink: #261b23; --soft: #594b55; }
+[data-hour="dusk"] #noor-guide { --paper: #edecf9; --ink: #1e1d2b; --soft: #4f4e5f; }
+
+@media (prefers-color-scheme: dark) {
+  #noor-guide,
+  [data-hour="morning"] #noor-guide { --paper: #15171b; --ink: #e4e6e9; --soft: #b1b5b9; }
+  [data-hour="before-dawn"] #noor-guide { --paper: #131721; --ink: #e2e6ef; --soft: #afb4c0; }
+  [data-hour="sunrise"] #noor-guide { --paper: #1e1512; --ink: #ede4e2; --soft: #bdb1ae; }
+  [data-hour="noon"] #noor-guide { --paper: #15171c; --ink: #e4e6ea; --soft: #b1b4ba; }
+  [data-hour="afternoon"] #noor-guide { --paper: #18161b; --ink: #e6e5e9; --soft: #b5b3b9; }
+  [data-hour="late"] #noor-guide { --paper: #191711; --ink: #e7e6e1; --soft: #b6b4ac; }
+  [data-hour="last-light"] #noor-guide { --paper: #1c141a; --ink: #ebe4e8; --soft: #bbb1b7; }
+  [data-hour="dusk"] #noor-guide { --paper: #171620; --ink: #e5e5ee; --soft: #b3b3bf; }
+}
+
+[data-hour="night"] #noor-guide { --paper: #2d231a; --ink: #f1e8dd; --soft: #cabba9; }
+
+#noor-guide [data-when] {
+  display: none;
+}
+
+html:not([data-hour]) #noor-guide [data-when="morning"],
+[data-hour="before-dawn"] #noor-guide [data-when="before-dawn"],
+[data-hour="sunrise"] #noor-guide [data-when="sunrise"],
+[data-hour="morning"] #noor-guide [data-when="morning"],
+[data-hour="noon"] #noor-guide [data-when="noon"],
+[data-hour="afternoon"] #noor-guide [data-when="afternoon"],
+[data-hour="late"] #noor-guide [data-when="late"],
+[data-hour="last-light"] #noor-guide [data-when="last-light"],
+[data-hour="dusk"] #noor-guide [data-when="dusk"],
+[data-hour="night"] #noor-guide [data-when="night"] {
+  display: block;
+}
+
+#noor-guide > .thing {
+  grid-column: edge / far;
+}
+
+.wall {
+  position: relative;
+  aspect-ratio: 2400 / 1449;
+  overflow: hidden;
+}
+
+.wall img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 50%;
+}
+
+.wall img:is([data-when="sunrise"], [data-when="morning"], [data-when="night"]) {
+  object-position: 100% 50%;
+}
+
+/* Once somebody moves the light, the next wall comes up over the last one. */
+#noor-guide .wall[data-awake] img {
+  display: block;
+  opacity: 0;
+  transition: opacity 0s 400ms;
+}
+
+#noor-guide .wall[data-awake] img[data-now] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 400ms cubic-bezier(0.333, 0, 0.667, 1);
+}
+
+.hours {
+  margin-block-end: 8px;
+}
+
+.hours p {
+  font-weight: 500;
+}
+
+.hours label {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--soft);
+}
+
+/* Nine marks, one for each part, and a thumb the shape of a window. */
+.hours input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc((100% - 1px) / 8)) center / calc(100% - 17px) 9px no-repeat;
+  cursor: pointer;
+}
+
+.hours input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--ink);
+}
+
+.hours input::-moz-range-track {
+  height: 1px;
+  background: var(--ink);
+}
+
+.hours input::-webkit-slider-thumb {
+  width: 18px;
+  height: 28px;
+  margin-block-start: -14px;
+  appearance: none;
+  background:
+    linear-gradient(var(--paper) 0 0) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--paper) 0 0) 0 9px / 100% 1px no-repeat,
+    linear-gradient(var(--paper) 0 0) 0 18px / 100% 1px no-repeat,
+    var(--ink);
+}
+
+.hours input::-moz-range-thumb {
+  width: 18px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--paper) 0 0) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--paper) 0 0) 0 9px / 100% 1px no-repeat,
+    linear-gradient(var(--paper) 0 0) 0 18px / 100% 1px no-repeat,
+    var(--ink);
+}
+
+@media (min-width: 1000px) {
+  /* The wall is as high as the room. */
+  #noor-guide > .thing {
+    grid-column: b / far;
+    margin-block: -56px -48px;
+  }
+
+  .wall {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
 /* ---- Tajweed Trainer: every colour is a rule --------------------------- */
 
 #tajweed-trainer {
