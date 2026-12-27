@@ -18,7 +18,7 @@ function Parts({ parts }: { parts: Part[] }) {
 /** The extension's popup: one page of a pocket book, 397 by 559. companion.ts turns the pages. */
 export function Companion({ project }: { project: Project }) {
   return (
-    <Room project={project} place="beside">
+    <Room project={project} place="opposite">
       <div className="book" lang="en">
         <div className="head">
           <h3 id="book-title">{words.hadith}</h3>
