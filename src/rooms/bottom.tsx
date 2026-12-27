@@ -22,8 +22,9 @@ export function Bottom() {
       </figure>
       <div>
         <p>
-          All nine are free, without accounts or advertisements. Their code is open under the MIT licence, and so is{" "}
-          <a href="https://github.com/Abdalla-Eldoumani/my-islamic-portfolio">this page’s</a>, so you can use it, change it and make something better.
+          All nine are free and have no advertisements. Only the videos need an account, a free one at Pexels, where their footage comes from. The
+          code is open under the MIT licence, and so is <a href="https://github.com/Abdalla-Eldoumani/my-islamic-portfolio">this page’s</a>, so you
+          can use it, change it and make something better.
         </p>
         <p>
           I’m <a href="https://abdallaeldoumani.com">Abdalla Eldoumani</a>. If you find a mistake in any of them, please{" "}
