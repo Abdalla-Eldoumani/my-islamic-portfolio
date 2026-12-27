@@ -12,6 +12,9 @@ export default function Document() {
         <script dangerouslySetInnerHTML={{ __html: START }} />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515" />
+        <meta name="author" content="Abdalla Eldoumani" />
       </Head>
       <body>
         <Main />
