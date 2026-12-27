@@ -1,0 +1,788 @@
+/* The rooms, each in the colours and letters of its project. */
+
+.thing .verse {
+  width: 100%;
+  height: auto;
+}
+
+.meaning span {
+  display: block;
+  color: var(--soft);
+}
+
+.pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pick select {
+  margin: 0;
+  padding: 0;
+  padding-inline-end: 18px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  appearance: none;
+  field-sizing: content;
+}
+
+.pick option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pick svg {
+  position: absolute;
+  inset-inline-end: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+/* ---- Tajweed Trainer: every colour is a rule --------------------------- */
+
+#tajweed-trainer {
+  --paper: #ffffff;
+  --ink: #111111;
+  --soft: #4f4f4f;
+  --silent: #929292;
+  --hold2: #ad7d00;
+  --nose: #0b8a2a;
+  --heavy: #2b3ac6;
+  --bounce: #1593e0;
+  --say-silent: #6b6b6b;
+  --say-hold2: #805c00;
+  --say-nose: #08701f;
+  --say-heavy: #2b3ac6;
+  --say-bounce: #0a6fb0;
+}
+
+@media (prefers-color-scheme: dark) {
+  #tajweed-trainer {
+    --paper: #17181b;
+    --ink: #e8e5de;
+    --soft: #acaaa5;
+    --silent: #7f8187;
+    --hold2: #d9a520;
+    --nose: #3fbf5a;
+    --heavy: #8c97ff;
+    --bounce: #4fc0ff;
+    --say-silent: #9a9ca3;
+    --say-hold2: #d9a520;
+    --say-nose: #4cc867;
+    --say-heavy: #9ba5ff;
+    --say-bounce: #4fc0ff;
+  }
+}
+
+.ink-ink { fill: var(--ink); }
+.ink-paper { fill: var(--paper); }
+.ink-soft { fill: var(--soft); }
+.ink-silent { fill: var(--silent); }
+.ink-hold2 { fill: var(--hold2); }
+.ink-nose { fill: var(--nose); }
+.ink-heavy { fill: var(--heavy); }
+.ink-bounce { fill: var(--bounce); }
+
+.note-silent { color: var(--say-silent); }
+.note-hold2 { color: var(--say-hold2); }
+.note-nose { color: var(--say-nose); }
+.note-heavy { color: var(--say-heavy); }
+.note-bounce { color: var(--say-bounce); }
+
+.noted svg {
+  display: none;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.noted .note {
+  fill: currentColor;
+}
+
+.noted .note > path {
+  fill: none;
+  stroke: currentColor;
+  vector-effect: non-scaling-stroke;
+}
+
+.noted [data-word] {
+  transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* While it's recited, the words that aren't being said step back. */
+.noted[data-reciting] [data-word]:not([data-said]) {
+  opacity: 0.3;
+}
+
+#tajweed-trainer .meaning {
+  margin-block-start: 20px;
+}
+
+@media (max-width: 599px) {
+  .noted .at-335 { display: block; }
+}
+
+@media (min-width: 600px) and (max-width: 999px) {
+  .noted .at-700 { display: block; }
+}
+
+@media (min-width: 1000px) {
+  .noted .at-1280 { display: block; }
+
+  #tajweed-trainer .meaning {
+    margin-inline-start: calc(4 * (var(--column) + var(--gap)));
+  }
+}
+
+/* ---- Salaat Widget: all the colour is in the sky ------------------------ */
+
+#salaat-widget {
+  --paper: #0e1014;
+  --ink: #ffffff;
+  --soft: #b9bcc3;
+}
+
+#salaat-widget > .thing {
+  grid-column: edge / far;
+}
+
+/* On a phone the strip stands up: time runs down, and the horizon is its right edge. */
+.sky {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  color: #ffffff;
+  font-family: var(--vazirmatn), sans-serif;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sky canvas,
+.sky picture,
+.sky img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Before midnight there's room for the countdown, in midnight's colour. */
+.sky .day {
+  position: absolute;
+  inset: 92px 0 16px;
+}
+
+.sky li {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--at) * 100%);
+}
+
+.sky li i {
+  position: absolute;
+  top: -0.5px;
+  left: 0;
+  width: 12px;
+  height: 1px;
+  background: #ffffff;
+}
+
+.sky li div {
+  position: absolute;
+  left: var(--side);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  width: 74%;
+  translate: 0 calc(-50% + var(--shift, var(--shift-tall)));
+  opacity: var(--solid, 1);
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+.sky li [lang="ar"] {
+  font-size: 21px;
+  text-align: left;
+}
+
+.sky li time {
+  font-size: 20px;
+  text-align: right;
+}
+
+.sky li:not([data-passed], :nth-child(2)) time {
+  font-weight: 600;
+}
+
+.sky li[data-passed] i {
+  opacity: 0.6;
+}
+
+.sky li[data-unknown] i {
+  display: none;
+}
+
+.sky .now {
+  position: absolute;
+  top: calc(var(--now, 0) * 100% - 5.5px);
+  left: -2.5px;
+  width: 16px;
+  height: 11px;
+  rotate: -90deg;
+  fill: #ffffff;
+}
+
+.sky .next {
+  position: absolute;
+  top: 10px;
+  left: var(--side);
+  line-height: 24px;
+}
+
+.sky .next span {
+  display: block;
+}
+
+.sky .next span + span {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 48px;
+  white-space: nowrap;
+}
+
+/* The marks slide to their new places while the sky turns into another city's. */
+.sky[data-gliding] li,
+.sky[data-gliding] li div,
+.sky[data-gliding] .now {
+  transition: all 500ms cubic-bezier(0.333, 0, 0.667, 1);
+}
+
+html[data-scripted] .sky:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* With room for it the strip lies down, and the horizon is its lower edge. */
+@media (min-width: 700px) {
+  .sky {
+    height: 236px;
+  }
+
+  .sky .day {
+    inset: 0 var(--side) 0 calc(var(--side) + 190px);
+  }
+
+  .sky li {
+    inset: 0 auto auto calc(var(--at) * 100%);
+  }
+
+  .sky li i {
+    top: 0;
+    left: -0.5px;
+    width: 1px;
+    height: 14px;
+  }
+
+  .sky li div {
+    top: 22px;
+    left: 0;
+    display: block;
+    width: auto;
+    translate: calc(-50% + var(--shift, var(--shift-wide)));
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .sky li div > * {
+    display: block;
+  }
+
+  .sky li [lang="ar"] {
+    line-height: 32px;
+    text-align: center;
+  }
+
+  .sky li time {
+    text-align: center;
+  }
+
+  .sky .now {
+    top: 0;
+    left: calc(var(--now, 0) * 100% - 8px);
+    rotate: none;
+  }
+
+  .sky .next {
+    top: 22px;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* The day runs from the third column to the right margin. */
+  .sky {
+    --margin: max(var(--side) + var(--gap), (100% - 1280px) / 2);
+  }
+
+  .sky .day {
+    inset-inline: calc(var(--margin) + 2 * (var(--column) + var(--gap))) var(--margin);
+  }
+
+  .sky .next {
+    left: var(--margin);
+  }
+}
+
+.city {
+  display: block;
+  margin-block-end: 8px;
+}
+
+.city .pick {
+  min-height: 32px;
+  border-block-end: 1px solid currentColor;
+  font-weight: 500;
+}
+
+/* ---- the Companion: a page of a pocket book ------------------------------ */
+
+#islam-extension {
+  --paper: #e8e8e6;
+  --ink: #171513;
+  --soft: #4a4744;
+}
+
+.book {
+  --leaf: #fdfdfc;
+  --red: #b0121b;
+  --hairline: color-mix(in srgb, var(--ink) 24%, var(--leaf));
+  --spine: 36px;
+  --thumb: 50px;
+
+  position: relative;
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr) 52px;
+  width: 397px;
+  height: 559px;
+  overflow: clip;
+  background: var(--leaf);
+  color: var(--ink);
+  font: 15px/1.4 var(--serif), var(--amiri), serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  #islam-extension {
+    --paper: #1b1b1a;
+    --ink: #e6e3dc;
+    --soft: #b5b2ab;
+  }
+
+  .book {
+    --leaf: #2a2a29;
+    --red: #ef8a80;
+  }
+}
+
+.book .head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: 10px;
+  padding-inline: var(--spine) var(--thumb);
+  background: var(--leaf);
+}
+
+.book .pick select {
+  min-height: 44px;
+}
+
+.book .pick option {
+  background: var(--leaf);
+}
+
+.leaf {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-height: 0;
+}
+
+/* The page that is being turned, over the next one. */
+.turning {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--leaf);
+  border-inline-end: 1px solid var(--hairline);
+  transform-origin: left;
+}
+
+.turning:dir(rtl) {
+  transform-origin: right;
+}
+
+.text {
+  position: relative;
+  overflow-y: auto;
+  margin-block: 6px 14px;
+  padding-block-start: 10px;
+  padding-inline: var(--spine) calc(var(--thumb) - var(--bar, 0px));
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+.text:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The text is set at the first of these sizes that fits its page. */
+.text { --hadith: 26px; --hadith-line: 38px; --arabic: 58px; --arabic-line: 126px; --latin: 17px; --latin-line: 27px; }
+.text[data-fit="1"] { --hadith: 23px; --hadith-line: 34px; --arabic: 50px; --arabic-line: 109px; }
+.text[data-fit="2"] { --hadith: 21px; --hadith-line: 32px; --arabic: 44px; --arabic-line: 96px; }
+.text[data-fit="3"] { --hadith: 19px; --hadith-line: 30px; --arabic: 38px; --arabic-line: 83px; }
+.text[data-fit="4"] { --hadith: 18px; --hadith-line: 28px; --arabic: 33px; --arabic-line: 72px; }
+.text[data-fit="5"] { --hadith: 17px; --hadith-line: 27px; --arabic: 28px; --arabic-line: 61px; --latin: 16px; --latin-line: 25px; }
+.text:lang(ar) { --hadith: 32px; --hadith-line: 70px; }
+.text[data-fit="1"]:lang(ar) { --hadith: 30px; --hadith-line: 65px; }
+.text[data-fit="2"]:lang(ar) { --hadith: 28px; --hadith-line: 61px; }
+.text[data-fit="3"]:lang(ar) { --hadith: 26px; --hadith-line: 57px; }
+.text[data-fit="4"]:lang(ar) { --hadith: 24px; --hadith-line: 53px; }
+.text[data-fit="5"]:lang(ar) { --hadith: 23px; --hadith-line: 51px; }
+
+.line-hadith {
+  font-size: var(--hadith);
+  line-height: var(--hadith-line);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.line-dhikr {
+  font-size: var(--arabic);
+  line-height: var(--arabic-line);
+  text-wrap: balance;
+}
+
+.line-dhikr,
+.line-hadith:lang(ar) {
+  font-family: var(--amiri), serif;
+}
+
+.line-narrator,
+.line-moment,
+.line-translit,
+.line-meaning {
+  font-size: var(--latin);
+  line-height: var(--latin-line);
+  text-wrap: pretty;
+}
+
+.line-narrator,
+.line-translit {
+  font-style: italic;
+}
+
+.line-narrator { margin-block-end: 4px; }
+.line-moment { margin-block-end: 6px; }
+.line-translit { margin-block-start: 12px; text-wrap: balance; }
+.line-meaning { margin-block-start: 6px; }
+
+.line-virtue {
+  margin-block-start: 14px;
+  font-size: calc(var(--latin) - 2px);
+  line-height: calc(var(--latin-line) - 4px);
+  text-wrap: pretty;
+}
+
+.line-virtue:lang(ar),
+.line-moment:lang(ar) {
+  font-family: var(--amiri), serif;
+  font-size: 22px;
+  line-height: 46px;
+}
+
+/* An opening quotation mark hangs in the margin, so the letters line up. */
+.hangs { text-indent: -0.4em; }
+.glued { white-space: nowrap; }
+
+.mark {
+  color: var(--red);
+  font-family: var(--serif), serif;
+  font-size: max(12px, 0.62em);
+  line-height: 0;
+  vertical-align: 0.5em;
+}
+
+.mark:lang(ar) {
+  font-family: var(--amiri), serif;
+  font-size: max(15px, 0.6em);
+}
+
+.line-dhikr > .mark {
+  font-size: 19px;
+  vertical-align: 0.6em;
+}
+
+.notes {
+  padding-inline: var(--spine) var(--thumb);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* The short rule says that the text ends here. While there is more of it below, it runs the full width. */
+.notes::before {
+  content: "";
+  display: block;
+  margin-block-end: 9px;
+  border-block-start: 1px solid var(--ink);
+  transform: scaleX(0.28);
+  transform-origin: left;
+}
+
+.notes:dir(rtl)::before { transform-origin: right; }
+[data-more] > .notes::before { transform: none; }
+
+/* The numbers hang in the margin. */
+.note { position: relative; text-wrap: balance; }
+.note > .mark { position: absolute; inset-inline-start: -14px; font-size: 13px; line-height: inherit; }
+.note a { white-space: nowrap; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+.note a:hover { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+
+.book:lang(ar) { font: 18px/1.5 var(--amiri), var(--serif), serif; }
+.notes:lang(ar) { font-size: 17px; line-height: 26px; }
+.notes:lang(ar) .mark { inset-inline-start: -28px; font-size: 16px; }
+
+.turn {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 6px;
+  padding-inline: var(--spine) var(--thumb);
+}
+
+.book button {
+  min-height: 44px;
+  margin-inline: -8px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+}
+
+.turn button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.book .line {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 22px var(--thumb);
+  background: var(--leaf);
+  border-block-start: 1px solid var(--hairline);
+}
+
+/* How far the recitation has come: the rule above the line turns red. */
+.book .line::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(var(--at, 0));
+  transform-origin: left;
+}
+
+.book .line:dir(rtl)::before { transform-origin: right; }
+.book .play { min-width: 44px; margin: 0; padding: 0 14px; }
+.book .play svg { display: block; fill: currentColor; }
+.book .what { flex: 1; font-variant-numeric: tabular-nums; }
+.book .surah { font: 24px/1 var(--amiri), serif; }
+.play .is-pause, .play[data-playing] .is-play { display: none; }
+.play[data-playing] .is-pause { display: inline; }
+
+@media (max-width: 599px) {
+  .book {
+    --spine: 32px;
+    --thumb: 32px;
+
+    width: 100%;
+  }
+}
+
+/* The browser hangs a popup from its toolbar, at the right. */
+@media (min-width: 1000px) {
+  #islam-extension > .thing {
+    justify-self: end;
+    margin-block-start: -56px;
+  }
+}
+
+/* ---- Sukoon: amber is the voice that stays, steel what goes --------------- */
+
+#sukoon {
+  --paper: #12110f;
+  --ink: #eeebe3;
+  --soft: #a8a396;
+  --band: #1c1b18;
+}
+
+/* The strip runs on past the edge of the window. */
+#sukoon > .thing {
+  grid-column: a / far;
+}
+
+.strip {
+  position: relative;
+  overflow: hidden;
+  font: 13px/1.45 var(--archivo), sans-serif;
+}
+
+/* The two lanes, under the ruler. */
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 20px 0 0;
+  background: var(--band);
+}
+
+.strip svg {
+  position: relative;
+  display: block;
+  max-width: none;
+}
+
+.strip path { stroke-width: 2; }
+.strip .rule { stroke: #2f2d28; stroke-width: 1; }
+.strip .tick { stroke: var(--soft); stroke-width: 1; }
+.strip text { fill: var(--soft); font-size: 12px; }
+.strip .voice { stroke: #f0a23a; }
+
+/* Above the line is what you hear. Taken out, the music lies under it. */
+.strip .music {
+  stroke: #7c97a8;
+  transition: transform 700ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.strip[data-music="out"] .music {
+  transform: scaleY(-1);
+}
+
+.strip p {
+  position: absolute;
+  inset-inline-start: 0;
+  padding-inline: 8px;
+  background: var(--band);
+}
+
+.strip .kept { inset-block-start: 25px; color: #f0a23a; }
+.strip .gone { inset-block-end: 4px; color: #7c97a8; }
+.strip[data-music="in"] .gone { visibility: hidden; }
+
+/* ---- Maqra: 43 names ------------------------------------------------------- */
+
+#maqra {
+  --paper: #9ec7f8;
+  --ink: #0b1b2e;
+  --soft: #24405f;
+}
+
+@media (prefers-color-scheme: dark) {
+  #maqra {
+    --paper: #14304f;
+    --ink: #d6e8fd;
+    --soft: #a5c3e4;
+  }
+}
+
+#maqra .wide {
+  display: none;
+}
+
+#maqra .meaning {
+  margin-block-start: 12px;
+}
+
+.names {
+  margin-block-start: 24px;
+  font: 500 17px/34px var(--kufam), sans-serif;
+}
+
+.names b {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.names span {
+  color: var(--soft);
+}
+
+.names a {
+  padding-block: 6px;
+  text-decoration: none;
+  box-decoration-break: clone;
+}
+
+.names a:hover {
+  text-decoration: underline;
+}
+
+.names a[data-state="coming"] {
+  text-decoration: underline dotted;
+}
+
+.names a[data-state="playing"] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: -5px 0 var(--ink), 5px 0 var(--ink);
+}
+
+#maqra .aside {
+  margin-block-end: 6px;
+  color: var(--soft);
+}
+
+@media (min-width: 600px) {
+  #maqra .narrow { display: none; }
+  #maqra .wide { display: block; }
+
+  .names {
+    font-size: 28px;
+    line-height: 44px;
+  }
+
+  .names > * {
+    white-space: nowrap;
+  }
+}
+
+/* The verse stands over the last eight columns, with its meaning before it. */
+@media (min-width: 1000px) {
+  #maqra > .thing {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+
+  #maqra .verse {
+    grid-area: 1 / 5 / auto / -1;
+  }
+
+  #maqra .meaning {
+    grid-area: 1 / 1 / auto / span 4;
+    margin: 0;
+  }
+
+  .names {
+    grid-column: 1 / -1;
+    margin-block-start: 28px;
+  }
+}
