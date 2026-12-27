@@ -86,17 +86,17 @@ export const projects: Project[] = [
       code("islam-extension"),
     ],
     sources:
-      "The hadith are from Sahih al-Bukhari and Sahih Muslim, and the number is a link to sunnah.com. Every page says whose translation it is, and how al-Albani graded a hadith from outside those two.",
+      "The hadith are from Sahih al-Bukhari and Sahih Muslim, and the number is a link to sunnah.com. Every page says whose translation it is, and a dhikr from another collection says how al-Albani graded it.",
   },
   {
     id: "sukoon",
     name: "Sukoon",
     arabic: "سكون",
     need: ["a lecture without music", " under it"],
-    says: "Takes the music out of a lecture, a recitation or a family video and keeps the voices. It runs on your own computer, and nothing you put in it leaves it.",
+    says: "Takes the music out of a lecture, a recitation or a family video and keeps the voices. It runs on your own computer, and what you give it stays there.",
     links: [{ label: "How to install it", href: "https://github.com/Abdalla-Eldoumani/sukoon#install" }, code("sukoon")],
     sources:
-      "This is its own test recording, somebody reading over a beat, and what it made of it. The two models that tell voice from music are other people’s, Kimberley Jensen’s and the Ultimate Vocal Remover team’s. A little music can stay under a voice, so listen before you rely on it.",
+      "The strip is its own test recording, somebody reading over a beat. It’s silent here, because half of it is music. The two models that tell voice from music are other people’s, Kimberley Jensen’s and the Ultimate Vocal Remover team’s. A little music can stay under a voice, so listen before you rely on it.",
   },
   {
     id: "maqra",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     name: "Quran Verse Videos",
     arabic: "فيديوهات آيات القرآن",
     need: ["videos of verses", ", made from a recitation"],
-    says: "Makes videos like this one. Each word gets light as it’s recited, over footage of the land. It’s a Python program, and it knows all 6,236 ayahs, in 1,282 passages.",
+    says: "Makes videos like this one. Each word lights up as it’s recited, over footage of a landscape. It’s a Python program, and it knows all 6,236 ayahs, in 1,282 passages.",
     links: [code("quran-content")],
     sources:
       "The letters are the ones of the Madinah mushaf, and the text comes from quran.com. The recitations are from AlQuran Cloud.",
