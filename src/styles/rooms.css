@@ -713,7 +713,7 @@ html[data-scripted] .sky:not([data-ready]) {
 
 .names {
   margin-block-start: 24px;
-  font: 500 17px/34px var(--kufam), sans-serif;
+  font: 500 17px/34px var(--overpass), sans-serif;
 }
 
 .names b {
@@ -755,8 +755,7 @@ html[data-scripted] .sky:not([data-ready]) {
   #maqra .wide { display: block; }
 
   .names {
-    font-size: 28px;
-    line-height: 44px;
+    font: 500 28px/44px var(--kufam), sans-serif;
   }
 
   .names > * {
