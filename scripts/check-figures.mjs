@@ -65,7 +65,8 @@ const PLATES = {
       `${sum(events, (e) => e.hadithReferences.length)} hadith references to ${Object.keys(citations).length} narrations`,
     ];
   },
-  asmaa: async (repo) => [`${count(await read(repo, "names.js"), /^\s*number: /gm)} names`],
+  // Eight spaces, because a name's partner in pairedWith has a number too.
+  asmaa: async (repo) => [`${count(await read(repo, "names.js"), /^ {8}number: /gm)} names`],
   "islam-extension": async (repo) => [`${count(await read(repo, "shared/dhikr.js"), /^\s*arabic: /gm)} adhkar`],
   "salaat-widget": async (repo) => {
     const constants = await read(repo, "src/lib/constants.ts");
