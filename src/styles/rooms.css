@@ -137,6 +137,11 @@ html:not([data-hour]) #noor-guide [data-when="morning"],
   color: var(--soft);
 }
 
+html[data-dark] .by-day,
+html:not([data-dark]) .by-night {
+  display: none;
+}
+
 /* Nine marks, one for each part, and a thumb the shape of a window. */
 .hours input {
   display: block;
