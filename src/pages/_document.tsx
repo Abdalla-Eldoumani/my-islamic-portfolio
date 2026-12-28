@@ -2,8 +2,9 @@ import { Head, Html, Main, NextScript } from "next/document";
 import { hourNow } from "@/lib/hour";
 
 // Before anything is painted: says that scripts run, so the things to press can show, and which light it is
-// outside, so the wall never changes under the reader's eyes.
-const START = `var d=document.documentElement;d.dataset.scripted="";d.dataset.hour=(${hourNow.toString()})(new Date(),Intl.DateTimeFormat().resolvedOptions().timeZone)`;
+// outside, so the wall never changes under the reader's eyes. At night the wall is only a lamp, so it starts at
+// sunrise then.
+const START = `var d=document.documentElement;d.dataset.scripted="";d.dataset.hour=(${hourNow.toString()})(new Date(),Intl.DateTimeFormat().resolvedOptions().timeZone);if(d.dataset.hour=="night"){d.dataset.hour="sunrise";d.dataset.dark=""}`;
 
 export default function Document() {
   return (
