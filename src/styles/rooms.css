@@ -66,7 +66,7 @@
   [data-hour="dusk"] #noor-guide { --paper: #171620; --ink: #e5e5ee; --soft: #b3b3bf; }
 }
 
-[data-hour="night"] #noor-guide { --paper: #2d231a; --ink: #f1e8dd; --soft: #cabba9; }
+[data-hour="night"] #noor-guide { --paper: #242a35; --ink: #e8ebf1; --soft: #bbc1cb; }
 
 #noor-guide [data-when] {
   display: none;
@@ -135,11 +135,6 @@ html:not([data-hour]) #noor-guide [data-when="morning"],
   display: block;
   margin-block-start: 4px;
   color: var(--soft);
-}
-
-html[data-dark] .by-day,
-html:not([data-dark]) .by-night {
-  display: none;
 }
 
 /* Nine marks, one for each part, and a thumb the shape of a window. */
