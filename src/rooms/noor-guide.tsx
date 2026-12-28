@@ -30,11 +30,7 @@ export function NoorGuide({ project }: { project: Project }) {
             ))}
           </p>
           <label className="scripted">
-            <span>
-              <span className="by-day">That’s about the light you have outside now.</span>
-              <span className="by-night">It’s dark outside now, so this is the next sunrise.</span> Move it through the
-              day.
-            </span>
+            <span>That’s about the light you have outside now. Move it through the day.</span>
             <input type="range" min="0" max={piece.parts.length - 1} step="1" autoComplete="off" />
           </label>
         </div>
